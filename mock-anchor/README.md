@@ -2,6 +2,8 @@
 
 A minimal, local SEP-1/10/12/38/31 server standing in for the TRY side of Ferry's EUR(EURC)→TRY corridor, because **no public TRY-issuing anchor exists on Stellar Testnet**. See `CORRIDOR_VERIFICATION.md` §5 in the repo root for the full transparency statement this exists to support.
 
+> **This code now also lives as a standalone, public repo:** [`tr-mock-anchor-remittance`](https://github.com/emir-utku-ozgen/tr-mock-anchor-remittance) (MIT licensed). This copy stays here for local development and tests; the standalone repo is the one slated for public Testnet deployment and `NEXT_PUBLIC_ANCHOR_DOMAIN` for the Month 2 deliverable. Keep behavioral changes in sync between the two until they diverge intentionally.
+
 ## What this is — and, just as importantly, what it isn't
 
 This is **not** a production anchor implementation, and not a stand-in for the [official Stellar Anchor Platform](https://developers.stellar.org/docs/category/anchor-platform). It's a purpose-built, ~350-line Express server implementing exactly enough of five SEPs to let Ferry run a real, honest EURC→TRY quote-and-payment flow against something on Testnet:
