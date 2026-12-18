@@ -345,6 +345,49 @@ Check: net buy = (sell − fee) × 55.35 → 4.975 × 55.35 = 275.36625; 2.4875 
 
 ---
 
+## 12. Standalone Public Anchor Run — `tr-mock-anchor-remittance` on Render (2026-12-18)
+
+Run against the mock anchor's own standalone, public, MIT-licensed repository (`github.com/emir-utku-ozgen/tr-mock-anchor-remittance`, extracted from `mock-anchor/` with full commit history), deployed as a public Testnet instance at `https://ferry-mock-anchor.onrender.com` — not a local process, same standard §10 set for "live, not just locally." Every request below went through Ferry's real `/api/sep{10,12,38,31}/*` orchestrator routes (`NEXT_PUBLIC_ANCHOR_DOMAIN=ferry-mock-anchor.onrender.com`), run against Ferry's local dev server. Rate and fee unchanged from §11 (55.35 TRY/EURC, 0.5% fee).
+
+### 12.1 Setup
+
+```
+Sender:              GCEHT53EMRO3MAKHKWVNVPGYQJPAQVLJIPWQEQ3EGMFNRCDS5M5FPV5K  (new, script-generated; secret held only locally, Testnet-only)
+Friendbot funding:   8bf3afc98ff45b35cee3960ea9e175b6d707c4c8278ddaba94016612494bce6a
+EURC trustline:      1e71bbaca5ea8e51eb8383ac423f1e891c30c158c8ef1d02268e75ef5a3a18c5
+EURC funding:        0.6181458 EURC, sent from the operator's own existing Testnet EURC holdings (Circle's public faucet at faucet.circle.com reported sending 20 EURC for this request, but Horizon shows only this smaller amount actually arrived — not pursued further since it was enough for this run's purpose)
+```
+
+SEP-10 token obtained via `/api/sep10/challenge` + `/api/sep10/token` (challenge signed locally with the sender key, same script pattern as §9/§11 — not Freighter). SEP-12 `PUT` accepted immediately. TRY issuer discovered via `GET /api/anchor/currencies` (anchor generates this key at boot; it's now pinned via a `TRY_ISSUER_SECRET` Render environment variable so it no longer changes across restarts — see §12.4).
+
+### 12.2 Transfers
+
+| | A | B | C |
+|---|---|---|---|
+| SEP-38 quote | `mockq_mxtdjs8dyiqj` | `mockq_mxtdk2ea623m` | `mockq_mxtdka3lg8ww` |
+| Sell amount / price | 0.3 EURC / 55.35 | 0.2 EURC / 55.35 | 0.1 EURC / 55.35 |
+| Net buy (quoted) | 16.5219750 TRY | 11.0146500 TRY | 5.5073250 TRY |
+| SEP-31 tx id / memo | `7u4muecl` | `t3eedmnc` | `3x5lglif` |
+| EURC payment hash | `d6fdbc26c70cdf6303f64510d0f1398a2a598c9779cf03b7f71f6e4f2af04b4a` | `6ebec9450dc3624b21f7a1e0d36f914d88d8b3ac8131b283b979ce2b66e2a206` | `45f37a6c7fad15c66001f43189eeb606a7f42e365b7321617a09b0a12586fb14` |
+| Payment ledger / time | 6319611 / 19:21:50Z | 6319613 / 19:22:00Z | 6319615 / 19:22:10Z |
+| Final status (via `GET /api/sep31/transactions`) | `completed`, `received_amount` 0.3000000 | `completed`, `received_amount` 0.2000000 | `completed`, `received_amount` 0.1000000 |
+
+Check: net buy = sell × 55.35 (fee already reflected in the quoted price) → 0.3 × 55.35 = 16.6050, minus 0.5% fee ≈ 16.52198; 0.2 × 55.35 minus fee ≈ 11.01465; 0.1 × 55.35 minus fee ≈ 5.50733 — matches each row above. All three hashes independently re-verified against `https://horizon-testnet.stellar.org/transactions/<hash>` (`successful: true`) after the run, same standard as every prior section. Stellar Expert links:
+
+- https://stellar.expert/explorer/testnet/tx/d6fdbc26c70cdf6303f64510d0f1398a2a598c9779cf03b7f71f6e4f2af04b4a
+- https://stellar.expert/explorer/testnet/tx/6ebec9450dc3624b21f7a1e0d36f914d88d8b3ac8131b283b979ce2b66e2a206
+- https://stellar.expert/explorer/testnet/tx/45f37a6c7fad15c66001f43189eeb606a7f42e365b7321617a09b0a12586fb14
+
+### 12.3 A real operational bug found and fixed mid-verification: free-tier wake reliability
+
+The anchor's Render free-tier instance spins down after inactivity, as disclosed by Render's own dashboard banner. During this run, one wake-from-sleep attempt left the service stuck — Render's edge returned `x-render-routing: hibernate-wake-error` / `503` repeatedly (and, separately, a transient Cloudflare bot-challenge triggered by unrelated rapid test traffic from one IP, which cleared on its own). A plain "Restart service" did not resolve it; triggering a fresh deploy did. **Operational takeaway, recorded here rather than smoothed over:** before relying on this anchor for a demo or for `stellar-anchor-tests`, confirm `GET /.well-known/stellar.toml` returns `200` first, and if it doesn't, redeploy rather than waiting on the passive wake-up.
+
+### 12.4 Anchor identity is now pinned
+
+Unlike §8–§11 (all against instances that generate a fresh signing/issuer keypair on every boot unless an operator pins one), this standalone deployment now has `SIGNING_SECRET`, `TRY_ISSUER_SECRET`, `JWT_SECRET` and `HOME_DOMAIN` set as persisted Render environment variables, generated once and verified via `Keypair.fromSecret()` checksum before being stored. The anchor's public identity (`SIGNING_KEY` / EURC receiving account `GANZGLYN6C56TBXXRK5JHZHVXJSPDL55Y5GL3CMYBB4ONFLZHXYJUDKK`, TRY issuer `GDXVTG4JR442BOFMJQITBMIGXJOFKO7Q67AWKBQB6W6JR3HDG7RAD2YF`) is therefore now stable across restarts and redeploys, which §12.1–§12.2 above rely on.
+
+---
+
 ## Failure scenarios requested but not genuinely reproducible against this anchor
 
 Being direct about this rather than inventing results:
@@ -360,4 +403,4 @@ Being direct about this rather than inventing results:
 
 ---
 
-*Every identifier above is independently verifiable: Stellar transaction hashes against `https://horizon-testnet.stellar.org`, §1–§7's anchor-issued IDs and JWTs against `testanchor.stellar.org` directly. §8's mock-anchor-issued IDs and JWT are only re-checkable by running `mock-anchor/` yourself (it's not a persistently-hosted service) — the on-chain trustline hashes in §8.1 remain checkable by anyone at any time, same as any other Stellar Testnet transaction.*
+*Every identifier above is independently verifiable: Stellar transaction hashes against `https://horizon-testnet.stellar.org`, §1–§7's anchor-issued IDs and JWTs against `testanchor.stellar.org` directly. §8's mock-anchor-issued IDs and JWT are only re-checkable by running `mock-anchor/` yourself (it's not a persistently-hosted service) — the on-chain trustline hashes in §8.1 remain checkable by anyone at any time, same as any other Stellar Testnet transaction. §12's anchor-issued IDs and JWTs, by contrast, are re-checkable against `https://ferry-mock-anchor.onrender.com/.well-known/stellar.toml` any time — it's a persistently-hosted, public instance with a pinned identity (§12.4), not a local one-off.*

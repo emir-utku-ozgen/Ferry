@@ -1,0 +1,986 @@
+✔ SEP-1 › TOML Tests › the TOML file exists at ./well-known/stellar.toml
+✔ SEP-1 › TOML Tests › the file has a size less than 100KB
+✔ SEP-1 › TOML Tests › has a valid network passphrase
+✔ SEP-1 › TOML Tests › has a valid CURRENCIES section
+✔ SEP-1 › TOML Tests › all URLs are HTTPS and end without slashes
+✔ SEP-10 › TOML Tests › has a valid WEB_AUTH_ENDPOINT in the TOML file
+✔ SEP-10 › TOML Tests › has valid SIGNING_KEY
+✔ SEP-10 › GET /auth › returns a valid GET /auth response
+✔ SEP-10 › GET /auth › rejects requests with no 'account' parameter
+✔ SEP-10 › GET /auth › rejects requests with an invalid 'account' parameter
+✔ SEP-10 › POST /auth › returns a valid JWT
+✔ SEP-10 › POST /auth › accepts JSON requests
+✔ SEP-10 › POST /auth › fails with no 'transaction' key in the body
+✖ SEP-10 › POST /auth › fails if the challenge is not signed by the client
+  
+  Failure Type:
+  
+    unexpected status code
+    
+  Description:
+  
+    A 400 Bad Request is expected if the challenge  is not signed by the client.
+    
+    Expected: 400
+    Received: 200
+    
+  Resource Links:
+  
+    SEP-10 Response: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0010.md#response-1
+    
+  Network Calls:
+  
+  Request:
+  
+    GET https://ferry-mock-anchor.onrender.com/auth?account=GC6SLBUBYRG6GACG26VKMTFDBUH6ZIGFWLKH3FZUHQPWXIVHJA4BYRIC
+    
+  Response:
+  
+    Status Code: 200
+    
+    Headers:
+    
+      alt-svc: h3=":443"; ma=86400
+      cf-cache-status: DYNAMIC
+      cf-ray: a6c0ea5449894d40-FRA
+      connection: keep-alive
+      content-encoding: gzip
+      content-type: application/json; charset=utf-8
+      date: Fri, 18 Dec 2026 20:28:41 GMT
+      etag: W/"27b-yqILotCkap9GzZwWFe8a8T7RVcE"
+      rndr-id: a142efb6-d9ed-43a8
+      server: cloudflare
+      transfer-encoding: chunked
+      vary: Accept-Encoding
+      x-powered-by: Express
+      x-render-origin-server: Render
+    
+    Body:
+    
+    {
+      transaction: 'AAAAAgAAAAAbky8N8LvphveKupPk9bpk8a+9x0y9iZgIeOaVeT3wmgAAAMgAAAAAAAAAAAAAAAEAAAAAayWXeQAAAABrJZilAAAAAAAAAAIAAAABAAAAAL0lhoHETeMARteqpkyjDQ/soMWy1H2XNDwfa6KnSDgcAAAACgAAACNmZXJyeS1tb2NrLWFuY2hvci5vbnJlbmRlci5jb20gYXV0aAAAAAABAAAAQDQ4dmMxNmg4YzZLQ2dVMkhGNU9qaW9iNlMwRHVuR1o1bGFtenBLWnEvY3NqR1p6Q1FKTlYvMi83Z1JtdzJJUEoAAAABAAAAABuTLw3wu+mG94q6k+T1umTxr73HTL2JmAh45pV5PfCaAAAACgAAAA93ZWJfYXV0aF9kb21haW4AAAAAAQAAAB5mZXJyeS1tb2NrLWFuY2hvci5vbnJlbmRlci5jb20AAAAAAAAAAAABeT3wmgAAAECZfv2rEqKB6+9Kdam5d1wTHlqurze+kBeyG8KSvlvLAsET3LGBotyi7uYVoZoIZb5kMFG5kuMK/UeSpiX/DI4B',
+      network_passphrase: 'Test SDF Network ; September 2015'
+    }
+    
+  Request:
+  
+    POST https://ferry-mock-anchor.onrender.com/auth
+    
+    Headers:
+    
+      content-type: application/json
+    
+  Body:
+  
+  {
+    transaction: 'AAAAAgAAAAAbky8N8LvphveKupPk9bpk8a+9x0y9iZgIeOaVeT3wmgAAAMgAAAAAAAAAAAAAAAEAAAAAayWXeQAAAABrJZilAAAAAAAAAAIAAAABAAAAAL0lhoHETeMARteqpkyjDQ/soMWy1H2XNDwfa6KnSDgcAAAACgAAACNmZXJyeS1tb2NrLWFuY2hvci5vbnJlbmRlci5jb20gYXV0aAAAAAABAAAAQDQ4dmMxNmg4YzZLQ2dVMkhGNU9qaW9iNlMwRHVuR1o1bGFtenBLWnEvY3NqR1p6Q1FKTlYvMi83Z1JtdzJJUEoAAAABAAAAABuTLw3wu+mG94q6k+T1umTxr73HTL2JmAh45pV5PfCaAAAACgAAAA93ZWJfYXV0aF9kb21haW4AAAAAAQAAAB5mZXJyeS1tb2NrLWFuY2hvci5vbnJlbmRlci5jb20AAAAAAAAAAAABeT3wmgAAAECZfv2rEqKB6+9Kdam5d1wTHlqurze+kBeyG8KSvlvLAsET3LGBotyi7uYVoZoIZb5kMFG5kuMK/UeSpiX/DI4B'
+  }
+  
+  Response:
+  
+    Status Code: 200
+    
+    Headers:
+    
+      alt-svc: h3=":443"; ma=86400
+      cf-cache-status: DYNAMIC
+      cf-ray: a6c0ea560aae4d40-FRA
+      connection: keep-alive
+      content-encoding: gzip
+      content-type: application/json; charset=utf-8
+      date: Fri, 18 Dec 2026 20:28:41 GMT
+      etag: W/"128-t2O4TZhC550+ORv7z+MarYxoLWA"
+      rndr-id: 7022cb48-6de0-4869
+      server: cloudflare
+      transfer-encoding: chunked
+      vary: Accept-Encoding
+      x-powered-by: Express
+      x-render-origin-server: Render
+    
+    Body:
+    
+    {
+      token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJHQzZTTEJVQllSRzZHQUNHMjZWS01URkRCVUg2WklHRldMS0gzRlpVSFFQV1hJVkhKQTRCWVJJQyIsImlzcyI6Imh0dHBzOi8vZmVycnktbW9jay1hbmNob3Iub25yZW5kZXIuY29tL2F1dGgiLCJpYXQiOjE3OTc2MjU3MjEsImV4cCI6MTc5NzYyOTMyMX0.PDOt7yzLRV70Osei-9C1SzmGzWYNl-r6X0tjqqK5YfM'
+    }
+    
+✔ SEP-10 › POST /auth › fails if the 'transaction' value is invalid
+✔ SEP-10 › POST /auth › fails if the challenge is not signed by SIGNING_KEY
+✖ SEP-10 › POST /auth › fails if a challenge for a nonexistent account has extra client signatures
+  
+  Failure Type:
+  
+    unexpected status code
+    
+  Description:
+  
+    A 400 Bad Request is expected if the challenge has extra signatures.
+    
+    Expected: 400
+    Received: 200
+    
+  Resource Links:
+  
+    SEP-10 Challenge Verification: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0010.md#verification
+    
+  Network Calls:
+  
+  Request:
+  
+    GET https://ferry-mock-anchor.onrender.com/auth?account=GAJMQSGYDYF4657RWK3N5UP6VB3HBPHQQBEQTDQEIHFTZKWGF272EMEM
+    
+  Response:
+  
+    Status Code: 200
+    
+    Headers:
+    
+      alt-svc: h3=":443"; ma=86400
+      cf-cache-status: DYNAMIC
+      cf-ray: a6c0ea5b7e514d40-FRA
+      connection: keep-alive
+      content-encoding: gzip
+      content-type: application/json; charset=utf-8
+      date: Fri, 18 Dec 2026 20:28:42 GMT
+      etag: W/"27b-sofiVvEmJQGN815ULPGB3nHdthk"
+      rndr-id: 8ba91320-400c-40c9
+      server: cloudflare
+      transfer-encoding: chunked
+      vary: Accept-Encoding
+      x-powered-by: Express
+      x-render-origin-server: Render
+    
+    Body:
+    
+    {
+      transaction: 'AAAAAgAAAAAbky8N8LvphveKupPk9bpk8a+9x0y9iZgIeOaVeT3wmgAAAMgAAAAAAAAAAAAAAAEAAAAAayWXegAAAABrJZimAAAAAAAAAAIAAAABAAAAABLISNgeC8938bK23tH+qHZwvPCASQmOBEHLPKrGLr+iAAAACgAAACNmZXJyeS1tb2NrLWFuY2hvci5vbnJlbmRlci5jb20gYXV0aAAAAAABAAAAQHdOSkx1QzBFTjF2S3o5WDVlRHVMVDJrRnV4aEFzQ1h6dW1zM2R6dEFvVzg1QU53SEZPSFI0Q3kyclQyWWVJWk4AAAABAAAAABuTLw3wu+mG94q6k+T1umTxr73HTL2JmAh45pV5PfCaAAAACgAAAA93ZWJfYXV0aF9kb21haW4AAAAAAQAAAB5mZXJyeS1tb2NrLWFuY2hvci5vbnJlbmRlci5jb20AAAAAAAAAAAABeT3wmgAAAEC9r51MUySJDKYqz1JLX3CNZ+gJMULpcvYZawBOKL0NHdvyHx+yIt+PcsVkMnoT33wUbPjl90+plAaNSTkVQXwL',
+      network_passphrase: 'Test SDF Network ; September 2015'
+    }
+    
+  Request:
+  
+    POST https://ferry-mock-anchor.onrender.com/auth
+    
+    Headers:
+    
+      content-type: application/json
+    
+  Body:
+  
+  {
+    transaction: 'AAAAAgAAAAAbky8N8LvphveKupPk9bpk8a+9x0y9iZgIeOaVeT3wmgAAAMgAAAAAAAAAAAAAAAEAAAAAayWXegAAAABrJZimAAAAAAAAAAIAAAABAAAAABLISNgeC8938bK23tH+qHZwvPCASQmOBEHLPKrGLr+iAAAACgAAACNmZXJyeS1tb2NrLWFuY2hvci5vbnJlbmRlci5jb20gYXV0aAAAAAABAAAAQHdOSkx1QzBFTjF2S3o5WDVlRHVMVDJrRnV4aEFzQ1h6dW1zM2R6dEFvVzg1QU53SEZPSFI0Q3kyclQyWWVJWk4AAAABAAAAABuTLw3wu+mG94q6k+T1umTxr73HTL2JmAh45pV5PfCaAAAACgAAAA93ZWJfYXV0aF9kb21haW4AAAAAAQAAAB5mZXJyeS1tb2NrLWFuY2hvci5vbnJlbmRlci5jb20AAAAAAAAAAAADeT3wmgAAAEC9r51MUySJDKYqz1JLX3CNZ+gJMULpcvYZawBOKL0NHdvyHx+yIt+PcsVkMnoT33wUbPjl90+plAaNSTkVQXwLxi6/ogAAAEDVrj3BP1em2RlPsZaD+ny4oWNcOGO0E8AFue+lTKX0smAtXH/l0UkuGDk3IUtCy/lVWNdxl7BZTmGHg5LNUR8JRABLKQAAAEDA5eeSlsJee03wJNSeYr1jcJFYA1mY5g0k2eWvzDvO7p54m4Zc6BJzmoitsMxULKOk0Q8DdTrTiOQrvPT5d6UB'
+  }
+  
+  Response:
+  
+    Status Code: 200
+    
+    Headers:
+    
+      alt-svc: h3=":443"; ma=86400
+      cf-cache-status: DYNAMIC
+      cf-ray: a6c0ea5d3f924d40-FRA
+      connection: keep-alive
+      content-encoding: gzip
+      content-type: application/json; charset=utf-8
+      date: Fri, 18 Dec 2026 20:28:42 GMT
+      etag: W/"128-XcKMHZHOtD2WwNh1Ia/wD4teRZY"
+      rndr-id: bd316912-90d3-4a79
+      server: cloudflare
+      transfer-encoding: chunked
+      vary: Accept-Encoding
+      x-powered-by: Express
+      x-render-origin-server: Render
+    
+    Body:
+    
+    {
+      token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJHQUpNUVNHWURZRjQ2NTdSV0szTjVVUDZWQjNIQlBIUVFCRVFURFFFSUhGVFpLV0dGMjcyRU1FTSIsImlzcyI6Imh0dHBzOi8vZmVycnktbW9jay1hbmNob3Iub25yZW5kZXIuY29tL2F1dGgiLCJpYXQiOjE3OTc2MjU3MjIsImV4cCI6MTc5NzYyOTMyMn0.AMkqvfpAaI1hJbHGOARAE0EmSwu1avdm15tXjAYxnpU'
+    }
+    
+✖ SEP-10 › Account Signer Support › fails if the challenge signature weight is less than the account's medium threshold
+  
+  Failure Type:
+  
+    unexpected status code
+    
+  Description:
+  
+    A 400 Bad Request is expected if the signature weight on the challenge is not greater than or equal to the account's medium threshold.
+    
+    Expected: 400
+    Received: 200
+    
+  Resource Links:
+  
+    SEP-10 Challenge Verification: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0010.md#verification
+    
+  Network Calls:
+  
+  Request:
+  
+    GET https://friendbot.stellar.org/?addr=GBZ7ZZMF4NXDOJOYVMZGSYOJZ5RQMEM4GLT6CREE7B5AAFPP6FO7N2D4
+    
+  Response:
+  
+    Status Code: 200
+    
+    Headers:
+    
+      cf-cache-status: DYNAMIC
+      cf-ray: a6c0ea60bc92dc79-FRA
+      connection: keep-alive
+      content-disposition: inline
+      content-length: 552
+      content-type: application/hal+json; charset=utf-8
+      date: Fri, 18 Dec 2026 20:28:45 GMT
+      server: cloudflare
+      vary: Accept-Encoding, Origin
+    
+    Body:
+    
+    {
+      successful: true,
+      hash: 'edefcd4485ca8a1c2170a86305b978c9e99a509dbb9b7101626fe84fe787614d',
+      envelope_xdr: 'AAAAAgAAAABiPzLDc7HsvuVdYJWMIsUyjceNvKNg6bN2wdvk4IciYAAPQkAAW6LHAAAAmAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAABAAAAABB90WssODNIgi6BHveqzxTRmIpvAFRyVNM+Hm2GVuCcAAAAAAAAAABz/OWF4243JdirMmlhyc9jBhGcMufhRIT4egAV7/Fd9gAAABdIdugAAAAAAAAAAALghyJgAAAAQFszHJqxAjeVEcGynMtf6FWYe+DHpW0GzZMauVvV6sw1gV2/p6Y9Hks9A2idD/pDVKG5wljvFB2xww7wSTsO0waGVuCcAAAAQL9GaKPkCrhTp8GeJ486qQHeD32QaO/b0CWEX7p1jfzArtMAmvaI4IpFRvkk6bFhBM2OJlEK8WqU3AmTacG8ggY='
+    }
+    
+  Request:
+  
+    GET https://horizon-testnet.stellar.org/accounts/GBZ7ZZMF4NXDOJOYVMZGSYOJZ5RQMEM4GLT6CREE7B5AAFPP6FO7N2D4
+    
+  Response:
+  
+    Status Code: 200
+    
+    Headers:
+    
+      cache-control: no-cache, no-store, max-age=0
+      connection: keep-alive
+      content-disposition: inline
+      content-encoding: gzip
+      content-length: 609
+      content-type: application/hal+json; charset=utf-8
+      date: Fri, 18 Dec 2026 20:28:46 GMT
+      latest-ledger: 6320414
+      vary: Accept-Encoding
+    
+    Body:
+    
+    {
+      _links: {
+        self: {
+          href: 'https://horizon-testnet.stellar.org/accounts/GBZ7ZZMF4NXDOJOYVMZGSYOJZ5RQMEM4GLT6CREE7B5AAFPP6FO7N2D4'
+        },
+        transactions: {
+          href: 'https://horizon-testnet.stellar.org/accounts/GBZ7ZZMF4NXDOJOYVMZGSYOJZ5RQMEM4GLT6CREE7B5AAFPP6FO7N2D4/transactions{?cursor,limit,order}',
+          templated: true
+        },
+        operations: {
+          href: 'https://horizon-testnet.stellar.org/accounts/GBZ7ZZMF4NXDOJOYVMZGSYOJZ5RQMEM4GLT6CREE7B5AAFPP6FO7N2D4/operations{?cursor,limit,order}',
+          templated: true
+        },
+        payments: {
+          href: 'https://horizon-testnet.stellar.org/accounts/GBZ7ZZMF4NXDOJOYVMZGSYOJZ5RQMEM4GLT6CREE7B5AAFPP6FO7N2D4/payments{?cursor,limit,order}',
+          templated: true
+        },
+        effects: {
+          href: 'https://horizon-testnet.stellar.org/accounts/GBZ7ZZMF4NXDOJOYVMZGSYOJZ5RQMEM4GLT6CREE7B5AAFPP6FO7N2D4/effects{?cursor,limit,order}',
+          templated: true
+        },
+        offers: {
+          href: 'https://horizon-testnet.stellar.org/accounts/GBZ7ZZMF4NXDOJOYVMZGSYOJZ5RQMEM4GLT6CREE7B5AAFPP6FO7N2D4/offers{?cursor,limit,order}',
+          templated: true
+        },
+        trades: {
+          href: 'https://horizon-testnet.stellar.org/accounts/GBZ7ZZMF4NXDOJOYVMZGSYOJZ5RQMEM4GLT6CREE7B5AAFPP6FO7N2D4/trades{?cursor,limit,order}',
+          templated: true
+        },
+        data: {
+          href: 'https://horizon-testnet.stellar.org/accounts/GBZ7ZZMF4NXDOJOYVMZGSYOJZ5RQMEM4GLT6CREE7B5AAFPP6FO7N2D4/data/{key}',
+          templated: true
+        }
+      },
+      id: 'GBZ7ZZMF4NXDOJOYVMZGSYOJZ5RQMEM4GLT6CREE7B5AAFPP6FO7N2D4',
+      account_id: 'GBZ7ZZMF4NXDOJOYVMZGSYOJZ5RQMEM4GLT6CREE7B5AAFPP6FO7N2D4',
+      sequence: '27145971427180544',
+      subentry_count: 0,
+      last_modified_ledger: 6320414,
+      last_modified_time: '2026-12-18T20:28:45Z',
+      thresholds: { low_threshold: 0, med_threshold: 0, high_threshold: 0 },
+      flags: {
+        auth_required: false,
+        auth_revocable: false,
+        auth_immutable: false,
+        auth_clawback_enabled: false
+      },
+      balances: [
+        {
+          balance: '10000.0000000',
+          buying_liabilities: '0.0000000',
+          selling_liabilities: '0.0000000',
+          asset_type: 'native'
+        }
+      ],
+      signers: [
+        {
+          weight: 1,
+          key: 'GBZ7ZZMF4NXDOJOYVMZGSYOJZ5RQMEM4GLT6CREE7B5AAFPP6FO7N2D4',
+          type: 'ed25519_public_key'
+        }
+      ],
+      data: {},
+      num_sponsoring: 0,
+      num_sponsored: 0,
+      paging_token: 'GBZ7ZZMF4NXDOJOYVMZGSYOJZ5RQMEM4GLT6CREE7B5AAFPP6FO7N2D4'
+    }
+    
+  Request:
+  
+    POST https://horizon-testnet.stellar.org/transactions
+    
+    Headers:
+    
+      content-type: application/x-www-form-urlencoded
+    
+  Body:
+  
+    tx=AAAAAgAAAABz%2FOWF4243JdirMmlhyc9jBhGcMufhRIT4egAV7%2FFd9gAAJxAAYHEeAAAAAQAAAAEAAAAAAAAAAAAAAABrJZecAAAAAAAAAAEAAAAAAAAABQAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAgAAAAEAAAACAAAAAQAAAAIAAAAAAAAAAAAAAAAAAAAB7%2FFd9gAAAECC5a7JjbP37ej7H29mJju%2FkmZR%2B1YL1fNcmM85HKyPaQaOiwIdi5KJPhmUkuFrHLrC2h7i4e0LmVp8FFeiljoB
+  
+  Response:
+  
+    Status Code: 200
+    
+    Headers:
+    
+      cache-control: no-cache, no-store, max-age=0
+      connection: keep-alive
+      content-disposition: inline
+      content-encoding: gzip
+      content-length: 894
+      content-type: application/hal+json; charset=utf-8
+      date: Fri, 18 Dec 2026 20:28:50 GMT
+      vary: Accept-Encoding
+    
+    Body:
+    
+    {
+      _links: {
+        self: {
+          href: 'https://horizon-testnet.stellar.org/transactions/71dbed24d2d6f742b5d0bc5db853ce9f3ea67e8fb36e4dcdbebdb3ca9f5288d9'
+        },
+        account: {
+          href: 'https://horizon-testnet.stellar.org/accounts/GBZ7ZZMF4NXDOJOYVMZGSYOJZ5RQMEM4GLT6CREE7B5AAFPP6FO7N2D4'
+        },
+        ledger: { href: 'https://horizon-testnet.stellar.org/ledgers/6320415' },
+        operations: {
+          href: 'https://horizon-testnet.stellar.org/transactions/71dbed24d2d6f742b5d0bc5db853ce9f3ea67e8fb36e4dcdbebdb3ca9f5288d9/operations{?cursor,limit,order}',
+          templated: true
+        },
+        effects: {
+          href: 'https://horizon-testnet.stellar.org/transactions/71dbed24d2d6f742b5d0bc5db853ce9f3ea67e8fb36e4dcdbebdb3ca9f5288d9/effects{?cursor,limit,order}',
+          templated: true
+        },
+        precedes: {
+          href: 'https://horizon-testnet.stellar.org/transactions?order=asc&cursor=27145975722151936'
+        },
+        succeeds: {
+          href: 'https://horizon-testnet.stellar.org/transactions?order=desc&cursor=27145975722151936'
+        },
+        transaction: {
+          href: 'https://horizon-testnet.stellar.org/transactions/71dbed24d2d6f742b5d0bc5db853ce9f3ea67e8fb36e4dcdbebdb3ca9f5288d9'
+        }
+      },
+      id: '71dbed24d2d6f742b5d0bc5db853ce9f3ea67e8fb36e4dcdbebdb3ca9f5288d9',
+      paging_token: '27145975722151936',
+      successful: true,
+      hash: '71dbed24d2d6f742b5d0bc5db853ce9f3ea67e8fb36e4dcdbebdb3ca9f5288d9',
+      ledger: 6320415,
+      created_at: '2026-12-18T20:28:50Z',
+      source_account: 'GBZ7ZZMF4NXDOJOYVMZGSYOJZ5RQMEM4GLT6CREE7B5AAFPP6FO7N2D4',
+      source_account_sequence: '27145971427180545',
+      fee_account: 'GBZ7ZZMF4NXDOJOYVMZGSYOJZ5RQMEM4GLT6CREE7B5AAFPP6FO7N2D4',
+      fee_charged: '100',
+      max_fee: '10000',
+      operation_count: 1,
+      envelope_xdr: 'AAAAAgAAAABz/OWF4243JdirMmlhyc9jBhGcMufhRIT4egAV7/Fd9gAAJxAAYHEeAAAAAQAAAAEAAAAAAAAAAAAAAABrJZecAAAAAAAAAAEAAAAAAAAABQAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAgAAAAEAAAACAAAAAQAAAAIAAAAAAAAAAAAAAAAAAAAB7/Fd9gAAAECC5a7JjbP37ej7H29mJju/kmZR+1YL1fNcmM85HKyPaQaOiwIdi5KJPhmUkuFrHLrC2h7i4e0LmVp8FFeiljoB',
+      result_xdr: 'AAAAAAAAAGQAAAAAAAAAAQAAAAAAAAAFAAAAAAAAAAA=',
+      fee_meta_xdr: 'AAAAAgAAAAMAYHEeAAAAAAAAAABz/OWF4243JdirMmlhyc9jBhGcMufhRIT4egAV7/Fd9gAAABdIdugAAGBxHgAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAEAYHEfAAAAAAAAAABz/OWF4243JdirMmlhyc9jBhGcMufhRIT4egAV7/Fd9gAAABdIduecAGBxHgAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAA==',
+      memo_type: 'none',
+      signatures: [
+        'guWuyY2z9+3o+x9vZiY7v5JmUftWC9XzXJjPORysj2kGjosCHYuSiT4ZlJLhaxy6wtoe4uHtC5lafBRXopY6AQ=='
+      ],
+      preconditions: { timebounds: { min_time: '0', max_time: '1797625756' } }
+    }
+    
+  Request:
+  
+    GET https://ferry-mock-anchor.onrender.com/auth?account=GBZ7ZZMF4NXDOJOYVMZGSYOJZ5RQMEM4GLT6CREE7B5AAFPP6FO7N2D4
+    
+  Response:
+  
+    Status Code: 200
+    
+    Headers:
+    
+      alt-svc: h3=":443"; ma=86400
+      cf-cache-status: DYNAMIC
+      cf-ray: a6c0ea9349423192-FRA
+      connection: keep-alive
+      content-encoding: gzip
+      content-type: application/json; charset=utf-8
+      date: Fri, 18 Dec 2026 20:28:51 GMT
+      etag: W/"27b-LdM6CTraqr+59MmUmiomfkU99VQ"
+      rndr-id: 90115b81-5d5e-4c83
+      server: cloudflare
+      transfer-encoding: chunked
+      vary: Accept-Encoding
+      x-powered-by: Express
+      x-render-origin-server: Render
+    
+    Body:
+    
+    {
+      transaction: 'AAAAAgAAAAAbky8N8LvphveKupPk9bpk8a+9x0y9iZgIeOaVeT3wmgAAAMgAAAAAAAAAAAAAAAEAAAAAayWXgwAAAABrJZivAAAAAAAAAAIAAAABAAAAAHP85YXjbjcl2KsyaWHJz2MGEZwy5+FEhPh6ABXv8V32AAAACgAAACNmZXJyeS1tb2NrLWFuY2hvci5vbnJlbmRlci5jb20gYXV0aAAAAAABAAAAQDM5ZTVUZm1lMzQxQ1hjTEphcmluaU9MeU8vQVM2M0ZTQ0RYcVZ4UXM3MkdsR0RKUlRKS2RXQ2didnJlR1JmcW8AAAABAAAAABuTLw3wu+mG94q6k+T1umTxr73HTL2JmAh45pV5PfCaAAAACgAAAA93ZWJfYXV0aF9kb21haW4AAAAAAQAAAB5mZXJyeS1tb2NrLWFuY2hvci5vbnJlbmRlci5jb20AAAAAAAAAAAABeT3wmgAAAECeSPv2FpUgniiepoOtiTtuqXmYx85wn75hjFIWEbdlNBe2S0kukykyi/B8Lj7dB9v63RI1sDBGAutFaosycvsK',
+      network_passphrase: 'Test SDF Network ; September 2015'
+    }
+    
+  Request:
+  
+    POST https://ferry-mock-anchor.onrender.com/auth
+    
+    Headers:
+    
+      content-type: application/json
+    
+  Body:
+  
+  {
+    transaction: 'AAAAAgAAAAAbky8N8LvphveKupPk9bpk8a+9x0y9iZgIeOaVeT3wmgAAAMgAAAAAAAAAAAAAAAEAAAAAayWXgwAAAABrJZivAAAAAAAAAAIAAAABAAAAAHP85YXjbjcl2KsyaWHJz2MGEZwy5+FEhPh6ABXv8V32AAAACgAAACNmZXJyeS1tb2NrLWFuY2hvci5vbnJlbmRlci5jb20gYXV0aAAAAAABAAAAQDM5ZTVUZm1lMzQxQ1hjTEphcmluaU9MeU8vQVM2M0ZTQ0RYcVZ4UXM3MkdsR0RKUlRKS2RXQ2didnJlR1JmcW8AAAABAAAAABuTLw3wu+mG94q6k+T1umTxr73HTL2JmAh45pV5PfCaAAAACgAAAA93ZWJfYXV0aF9kb21haW4AAAAAAQAAAB5mZXJyeS1tb2NrLWFuY2hvci5vbnJlbmRlci5jb20AAAAAAAAAAAACeT3wmgAAAECeSPv2FpUgniiepoOtiTtuqXmYx85wn75hjFIWEbdlNBe2S0kukykyi/B8Lj7dB9v63RI1sDBGAutFaosycvsK7/Fd9gAAAEAf1f/592TcWOzV3/p/dq8CUlO1L4RyrATawV71Wg+TlrqajrZrn9YdbShvV1TkvcvRziGmkenJVT7J6aG+3oYA'
+  }
+  
+  Response:
+  
+    Status Code: 200
+    
+    Headers:
+    
+      alt-svc: h3=":443"; ma=86400
+      cf-cache-status: DYNAMIC
+      cf-ray: a6c0ea952a793192-FRA
+      connection: keep-alive
+      content-encoding: gzip
+      content-type: application/json; charset=utf-8
+      date: Fri, 18 Dec 2026 20:28:51 GMT
+      etag: W/"128-7/VEQHxEBDUbesuYp1X6Xcy9DBk"
+      rndr-id: 66db5bfb-90b7-4266
+      server: cloudflare
+      transfer-encoding: chunked
+      vary: Accept-Encoding
+      x-powered-by: Express
+      x-render-origin-server: Render
+    
+    Body:
+    
+    {
+      token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJHQlo3WlpNRjROWERPSk9ZVk1aR1NZT0paNVJRTUVNNEdMVDZDUkVFN0I1QUFGUFA2Rk83TjJENCIsImlzcyI6Imh0dHBzOi8vZmVycnktbW9jay1hbmNob3Iub25yZW5kZXIuY29tL2F1dGgiLCJpYXQiOjE3OTc2MjU3MzEsImV4cCI6MTc5NzYyOTMzMX0.OlxJ3dLMFBkzFXfPr9B-MWHtSTyfpy9NNr94PyZcAGM'
+    }
+    
+✔ SEP-10 › Account Signer Support › succeeds with a signature from a non-master signer
+✖ SEP-10 › Account Signer Support › fails for challenges signed more than once by the same signer
+  
+  Failure Type:
+  
+    unexpected status code
+    
+  Description:
+  
+    The weight of a signer's signature should only be used once when calculating the cumulative weight of the signatures on a challenge. Not checking for duplicate signatures enables a signer to get a token that can be used for operations the signer is not authenticated to perform without signatures from other signers.
+    
+    Expected: 400
+    Received: 200
+    
+  Resource Links:
+  
+    SEP-10 Challenge Verification: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0010.md#verification
+    
+  Network Calls:
+  
+  Request:
+  
+    GET https://friendbot.stellar.org/?addr=GCVQHZKUZTQIGQ2LBVNHVS6KLIWSZKRX5ISXEMN7SCZZKMQEJQSYE53P
+    
+  Response:
+  
+    Status Code: 200
+    
+    Headers:
+    
+      cf-cache-status: DYNAMIC
+      cf-ray: a6c0eadd0a0e8ed1-FRA
+      connection: keep-alive
+      content-disposition: inline
+      content-length: 552
+      content-type: application/hal+json; charset=utf-8
+      date: Fri, 18 Dec 2026 20:29:06 GMT
+      server: cloudflare
+      vary: Accept-Encoding, Origin
+    
+    Body:
+    
+    {
+      successful: true,
+      hash: '746dcb023876a61ffa485ca0088c3581f933bf2a80ec66517bf5d8aafa5330f7',
+      envelope_xdr: 'AAAAAgAAAAB8N1SgRBs/Pxqo83ya1Nafx445NGgcgvZjcdcGTIG1fgAPQkAAWNHlAAAA5wAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAABAAAAABB90WssODNIgi6BHveqzxTRmIpvAFRyVNM+Hm2GVuCcAAAAAAAAAACrA+VUzOCDQ0sNWnrLylotLKo36iVyMb+Qs5UyBEwlggAAABdIdugAAAAAAAAAAAJMgbV+AAAAQN46vXuYIruTSKxglvKBcOs0AMKKsuD1GC3Y+Y01zhRIOV+KxX808lpoRwSsBpqvOTG4KzCFFY2EEMZtrUaX+wWGVuCcAAAAQJYbGpY5z/STOxnDo6TNtoidcAuTe7rYVkgoil9fKOfu200VVS5EJbmzu7Qz0ulHXz0TL90PH8GixJcxxryNjAo='
+    }
+    
+  Request:
+  
+    GET https://horizon-testnet.stellar.org/accounts/GCVQHZKUZTQIGQ2LBVNHVS6KLIWSZKRX5ISXEMN7SCZZKMQEJQSYE53P
+    
+  Response:
+  
+    Status Code: 200
+    
+    Headers:
+    
+      cache-control: no-cache, no-store, max-age=0
+      connection: keep-alive
+      content-disposition: inline
+      content-encoding: gzip
+      content-length: 610
+      content-type: application/hal+json; charset=utf-8
+      date: Fri, 18 Dec 2026 20:29:06 GMT
+      latest-ledger: 6320418
+      vary: Accept-Encoding
+    
+    Body:
+    
+    {
+      _links: {
+        self: {
+          href: 'https://horizon-testnet.stellar.org/accounts/GCVQHZKUZTQIGQ2LBVNHVS6KLIWSZKRX5ISXEMN7SCZZKMQEJQSYE53P'
+        },
+        transactions: {
+          href: 'https://horizon-testnet.stellar.org/accounts/GCVQHZKUZTQIGQ2LBVNHVS6KLIWSZKRX5ISXEMN7SCZZKMQEJQSYE53P/transactions{?cursor,limit,order}',
+          templated: true
+        },
+        operations: {
+          href: 'https://horizon-testnet.stellar.org/accounts/GCVQHZKUZTQIGQ2LBVNHVS6KLIWSZKRX5ISXEMN7SCZZKMQEJQSYE53P/operations{?cursor,limit,order}',
+          templated: true
+        },
+        payments: {
+          href: 'https://horizon-testnet.stellar.org/accounts/GCVQHZKUZTQIGQ2LBVNHVS6KLIWSZKRX5ISXEMN7SCZZKMQEJQSYE53P/payments{?cursor,limit,order}',
+          templated: true
+        },
+        effects: {
+          href: 'https://horizon-testnet.stellar.org/accounts/GCVQHZKUZTQIGQ2LBVNHVS6KLIWSZKRX5ISXEMN7SCZZKMQEJQSYE53P/effects{?cursor,limit,order}',
+          templated: true
+        },
+        offers: {
+          href: 'https://horizon-testnet.stellar.org/accounts/GCVQHZKUZTQIGQ2LBVNHVS6KLIWSZKRX5ISXEMN7SCZZKMQEJQSYE53P/offers{?cursor,limit,order}',
+          templated: true
+        },
+        trades: {
+          href: 'https://horizon-testnet.stellar.org/accounts/GCVQHZKUZTQIGQ2LBVNHVS6KLIWSZKRX5ISXEMN7SCZZKMQEJQSYE53P/trades{?cursor,limit,order}',
+          templated: true
+        },
+        data: {
+          href: 'https://horizon-testnet.stellar.org/accounts/GCVQHZKUZTQIGQ2LBVNHVS6KLIWSZKRX5ISXEMN7SCZZKMQEJQSYE53P/data/{key}',
+          templated: true
+        }
+      },
+      id: 'GCVQHZKUZTQIGQ2LBVNHVS6KLIWSZKRX5ISXEMN7SCZZKMQEJQSYE53P',
+      account_id: 'GCVQHZKUZTQIGQ2LBVNHVS6KLIWSZKRX5ISXEMN7SCZZKMQEJQSYE53P',
+      sequence: '27145988607049728',
+      subentry_count: 0,
+      last_modified_ledger: 6320418,
+      last_modified_time: '2026-12-18T20:29:05Z',
+      thresholds: { low_threshold: 0, med_threshold: 0, high_threshold: 0 },
+      flags: {
+        auth_required: false,
+        auth_revocable: false,
+        auth_immutable: false,
+        auth_clawback_enabled: false
+      },
+      balances: [
+        {
+          balance: '10000.0000000',
+          buying_liabilities: '0.0000000',
+          selling_liabilities: '0.0000000',
+          asset_type: 'native'
+        }
+      ],
+      signers: [
+        {
+          weight: 1,
+          key: 'GCVQHZKUZTQIGQ2LBVNHVS6KLIWSZKRX5ISXEMN7SCZZKMQEJQSYE53P',
+          type: 'ed25519_public_key'
+        }
+      ],
+      data: {},
+      num_sponsoring: 0,
+      num_sponsored: 0,
+      paging_token: 'GCVQHZKUZTQIGQ2LBVNHVS6KLIWSZKRX5ISXEMN7SCZZKMQEJQSYE53P'
+    }
+    
+  Request:
+  
+    POST https://horizon-testnet.stellar.org/transactions
+    
+    Headers:
+    
+      content-type: application/x-www-form-urlencoded
+    
+  Body:
+  
+    tx=AAAAAgAAAACrA%2BVUzOCDQ0sNWnrLylotLKo36iVyMb%2BQs5UyBEwlggAAJxAAYHEiAAAAAQAAAAEAAAAAAAAAAAAAAABrJZewAAAAAAAAAAEAAAAAAAAABQAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAgAAAAEAAAACAAAAAQAAAAIAAAAAAAAAAQAAAACFFeJWKXmII54KyctkNZuURpnRQg8EUJoVe8w9SDCiDgAAAAEAAAAAAAAAAQRMJYIAAABAeTaFBkap01QE7gN%2FkfP29WRqSUdxgFKw4cerdd2bFXcZhmjk%2FW7PVOSeGi1ko48mCg48v82Z5V45Bc8YoV8uCA%3D%3D
+  
+  Response:
+  
+    Status Code: 200
+    
+    Headers:
+    
+      cache-control: no-cache, no-store, max-age=0
+      connection: keep-alive
+      content-disposition: inline
+      content-encoding: gzip
+      content-length: 872
+      content-type: application/hal+json; charset=utf-8
+      date: Fri, 18 Dec 2026 20:29:11 GMT
+      vary: Accept-Encoding
+    
+    Body:
+    
+    {
+      _links: {
+        self: {
+          href: 'https://horizon-testnet.stellar.org/transactions/e33e3ef46f03dfc7b10f68c718389a2172f7cfacc6efdab7fed012691fc3a427'
+        },
+        account: {
+          href: 'https://horizon-testnet.stellar.org/accounts/GCVQHZKUZTQIGQ2LBVNHVS6KLIWSZKRX5ISXEMN7SCZZKMQEJQSYE53P'
+        },
+        ledger: { href: 'https://horizon-testnet.stellar.org/ledgers/6320419' },
+        operations: {
+          href: 'https://horizon-testnet.stellar.org/transactions/e33e3ef46f03dfc7b10f68c718389a2172f7cfacc6efdab7fed012691fc3a427/operations{?cursor,limit,order}',
+          templated: true
+        },
+        effects: {
+          href: 'https://horizon-testnet.stellar.org/transactions/e33e3ef46f03dfc7b10f68c718389a2172f7cfacc6efdab7fed012691fc3a427/effects{?cursor,limit,order}',
+          templated: true
+        },
+        precedes: {
+          href: 'https://horizon-testnet.stellar.org/transactions?order=asc&cursor=27145992902057984'
+        },
+        succeeds: {
+          href: 'https://horizon-testnet.stellar.org/transactions?order=desc&cursor=27145992902057984'
+        },
+        transaction: {
+          href: 'https://horizon-testnet.stellar.org/transactions/e33e3ef46f03dfc7b10f68c718389a2172f7cfacc6efdab7fed012691fc3a427'
+        }
+      },
+      id: 'e33e3ef46f03dfc7b10f68c718389a2172f7cfacc6efdab7fed012691fc3a427',
+      paging_token: '27145992902057984',
+      successful: true,
+      hash: 'e33e3ef46f03dfc7b10f68c718389a2172f7cfacc6efdab7fed012691fc3a427',
+      ledger: 6320419,
+      created_at: '2026-12-18T20:29:10Z',
+      source_account: 'GCVQHZKUZTQIGQ2LBVNHVS6KLIWSZKRX5ISXEMN7SCZZKMQEJQSYE53P',
+      source_account_sequence: '27145988607049729',
+      fee_account: 'GCVQHZKUZTQIGQ2LBVNHVS6KLIWSZKRX5ISXEMN7SCZZKMQEJQSYE53P',
+      fee_charged: '100',
+      max_fee: '10000',
+      operation_count: 1,
+      envelope_xdr: 'AAAAAgAAAACrA+VUzOCDQ0sNWnrLylotLKo36iVyMb+Qs5UyBEwlggAAJxAAYHEiAAAAAQAAAAEAAAAAAAAAAAAAAABrJZewAAAAAAAAAAEAAAAAAAAABQAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAgAAAAEAAAACAAAAAQAAAAIAAAAAAAAAAQAAAACFFeJWKXmII54KyctkNZuURpnRQg8EUJoVe8w9SDCiDgAAAAEAAAAAAAAAAQRMJYIAAABAeTaFBkap01QE7gN/kfP29WRqSUdxgFKw4cerdd2bFXcZhmjk/W7PVOSeGi1ko48mCg48v82Z5V45Bc8YoV8uCA==',
+      result_xdr: 'AAAAAAAAAGQAAAAAAAAAAQAAAAAAAAAFAAAAAAAAAAA=',
+      fee_meta_xdr: 'AAAAAgAAAAMAYHEiAAAAAAAAAACrA+VUzOCDQ0sNWnrLylotLKo36iVyMb+Qs5UyBEwlggAAABdIdugAAGBxIgAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAEAYHEjAAAAAAAAAACrA+VUzOCDQ0sNWnrLylotLKo36iVyMb+Qs5UyBEwlggAAABdIduecAGBxIgAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAA==',
+      memo_type: 'none',
+      signatures: [
+        'eTaFBkap01QE7gN/kfP29WRqSUdxgFKw4cerdd2bFXcZhmjk/W7PVOSeGi1ko48mCg48v82Z5V45Bc8YoV8uCA=='
+      ],
+      preconditions: { timebounds: { min_time: '0', max_time: '1797625776' } }
+    }
+    
+  Request:
+  
+    GET https://ferry-mock-anchor.onrender.com/auth?account=GCVQHZKUZTQIGQ2LBVNHVS6KLIWSZKRX5ISXEMN7SCZZKMQEJQSYE53P
+    
+  Response:
+  
+    Status Code: 200
+    
+    Headers:
+    
+      alt-svc: h3=":443"; ma=86400
+      cf-cache-status: DYNAMIC
+      cf-ray: a6c0eb167e58d285-FRA
+      connection: keep-alive
+      content-encoding: gzip
+      content-type: application/json; charset=utf-8
+      date: Fri, 18 Dec 2026 20:29:12 GMT
+      etag: W/"27b-2fId8Fenzcy8KmtjXVmtDVCczpQ"
+      rndr-id: 932e9c5d-11a3-490c
+      server: cloudflare
+      transfer-encoding: chunked
+      vary: Accept-Encoding
+      x-powered-by: Express
+      x-render-origin-server: Render
+    
+    Body:
+    
+    {
+      transaction: 'AAAAAgAAAAAbky8N8LvphveKupPk9bpk8a+9x0y9iZgIeOaVeT3wmgAAAMgAAAAAAAAAAAAAAAEAAAAAayWXmAAAAABrJZjEAAAAAAAAAAIAAAABAAAAAKsD5VTM4INDSw1aesvKWi0sqjfqJXIxv5CzlTIETCWCAAAACgAAACNmZXJyeS1tb2NrLWFuY2hvci5vbnJlbmRlci5jb20gYXV0aAAAAAABAAAAQC9HcVRlZ2dZbU5MSzFvRUpVVndDUUx4djhCNzJzU0w4S1lDeWRCV2tUQ0VRWXhORitZamtLQ24rQ3cyMmcyb1MAAAABAAAAABuTLw3wu+mG94q6k+T1umTxr73HTL2JmAh45pV5PfCaAAAACgAAAA93ZWJfYXV0aF9kb21haW4AAAAAAQAAAB5mZXJyeS1tb2NrLWFuY2hvci5vbnJlbmRlci5jb20AAAAAAAAAAAABeT3wmgAAAEAiERZnycQdolLOr/L3UGUZTvkzG6SvjXyztKUcLScRhtvnXQzNz4aBt/uKoI7/MLpf+ygi8ViltVHqkK83HT0G',
+      network_passphrase: 'Test SDF Network ; September 2015'
+    }
+    
+  Request:
+  
+    POST https://ferry-mock-anchor.onrender.com/auth
+    
+    Headers:
+    
+      content-type: application/json
+    
+  Body:
+  
+  {
+    transaction: 'AAAAAgAAAAAbky8N8LvphveKupPk9bpk8a+9x0y9iZgIeOaVeT3wmgAAAMgAAAAAAAAAAAAAAAEAAAAAayWXmAAAAABrJZjEAAAAAAAAAAIAAAABAAAAAKsD5VTM4INDSw1aesvKWi0sqjfqJXIxv5CzlTIETCWCAAAACgAAACNmZXJyeS1tb2NrLWFuY2hvci5vbnJlbmRlci5jb20gYXV0aAAAAAABAAAAQC9HcVRlZ2dZbU5MSzFvRUpVVndDUUx4djhCNzJzU0w4S1lDeWRCV2tUQ0VRWXhORitZamtLQ24rQ3cyMmcyb1MAAAABAAAAABuTLw3wu+mG94q6k+T1umTxr73HTL2JmAh45pV5PfCaAAAACgAAAA93ZWJfYXV0aF9kb21haW4AAAAAAQAAAB5mZXJyeS1tb2NrLWFuY2hvci5vbnJlbmRlci5jb20AAAAAAAAAAAADeT3wmgAAAEAiERZnycQdolLOr/L3UGUZTvkzG6SvjXyztKUcLScRhtvnXQzNz4aBt/uKoI7/MLpf+ygi8ViltVHqkK83HT0GSDCiDgAAAECD8l28E5hsHLMF5zFpB8DrJ/iNXwW0u2t3XSh3EZneN9zPcsUFJc7/2WTm8ciBXokH57mhyrVOD8Efq8H9eagLSDCiDgAAAECD8l28E5hsHLMF5zFpB8DrJ/iNXwW0u2t3XSh3EZneN9zPcsUFJc7/2WTm8ciBXokH57mhyrVOD8Efq8H9eagL'
+  }
+  
+  Response:
+  
+    Status Code: 200
+    
+    Headers:
+    
+      alt-svc: h3=":443"; ma=86400
+      cf-cache-status: DYNAMIC
+      cf-ray: a6c0eb185a0ed285-FRA
+      connection: keep-alive
+      content-encoding: gzip
+      content-type: application/json; charset=utf-8
+      date: Fri, 18 Dec 2026 20:29:12 GMT
+      etag: W/"128-aBLX/EM4lOuvLrVH0twvIcxXG64"
+      rndr-id: b7285e90-aa91-439a
+      server: cloudflare
+      transfer-encoding: chunked
+      vary: Accept-Encoding
+      x-powered-by: Express
+      x-render-origin-server: Render
+    
+    Body:
+    
+    {
+      token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJHQ1ZRSFpLVVpUUUlHUTJMQlZOSFZTNktMSVdTWktSWDVJU1hFTU43U0NaWktNUUVKUVNZRTUzUCIsImlzcyI6Imh0dHBzOi8vZmVycnktbW9jay1hbmNob3Iub25yZW5kZXIuY29tL2F1dGgiLCJpYXQiOjE3OTc2MjU3NTIsImV4cCI6MTc5NzYyOTM1Mn0._zen7QcaN8Q2p1hcZ2liG17uDKDYI398GeJgIAJRNhQ'
+    }
+    
+✔ SEP-10 › Account Signer Support › returns a token for challenges with sufficient signatures from multiple non-master signers
+✔ SEP-12 › TOML Tests › has KYC_SERVER attribute
+✔ SEP-12 › PUT /customer › requires a SEP-10 JWT
+✔ SEP-12 › PUT /customer › can create a customer
+✔ SEP-12 › PUT /customer › memos differentiate customers registered by the same account
+✔ SEP-12 › GET /customer › requires a SEP-10 JWT
+✔ SEP-12 › GET /customer › has a valid schema for a new customer
+✔ SEP-12 › GET /customer › can retrieve customer using 'id'
+✔ SEP-12 › GET /customer › can retrieve customer using SEP-10 token
+✔ SEP-12 › DELETE /customer › requires a SEP-10 JWT
+✔ SEP-12 › DELETE /customer › can delete a customer
+✔ SEP-31 › TOML Tests › has DIRECT_PAYMENT_SERVER attribute
+✔ SEP-31 › GET /info › matches the expected schema
+✔ SEP-31 › GET /info › has expected asset enabled
+✔ SEP-31 › GET /info › check optional transaction 'fields'
+✔ SEP-31 › POST /transactions › requires a SEP-10 JWT
+✔ SEP-31 › POST /transactions › can create a transaction
+✔ SEP-31 › POST /transactions › returns 400 when no amount is given
+✔ SEP-31 › POST /transactions › returns 400 when no asset_code is given
+✔ SEP-31 › GET /transactions/:id › can fetch a created transaction
+✔ SEP-31 › GET /transactions/:id › response body complies with protocol schema
+✔ SEP-31 › GET /transactions/:id › returns 404 for a non-existent transaction
+✔ SEP-38 › TOML Tests › has an ANCHOR_QUOTE_SERVER attribute
+✔ SEP-38 › GET /info › returns a valid info response
+✔ SEP-38 › GET /prices › returns a valid response
+✔ SEP-38 › GET /prices › allows off-chain assets as 'sell_asset'
+✔ SEP-38 › GET /prices › specifying delivery method is optional
+✔ SEP-38 › GET /price › returns a valid response with
+✖ SEP-38 › GET /price › returned amounts are calculated correctly
+  
+  Failure Type:
+  
+    amounts and price don't match
+    
+  Description:
+  
+    The amounts returned in the response do not add up. 
+    Formula "sell_amount - fee = price * buy_amount" is not true for the number of decimals (2) required:
+    	100 - 0.5 != 55.35 * 5507.325
+    
+  Resource Links:
+  
+    Price formulas: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0038.md#price-formulas
+    
+✔ SEP-38 › GET /price › accepts the 'buy_amount' parameter with
+✔ SEP-38 › GET /price › specifying delivery method is optional with
+✔ SEP-38 › POST /quote › requires SEP-10 authentication
+✖ SEP-38 › POST /quote › returns a valid response
+  
+  Failure Type:
+  
+    unexpected status code
+    
+  Description:
+  
+    An unexpected status code was included in the response to: 
+    
+    POST https://ferry-mock-anchor.onrender.com/sep38/quote
+    
+    Expected: 201
+    Received: 200
+    
+  Network Calls:
+  
+  Request:
+  
+    POST https://ferry-mock-anchor.onrender.com/sep38/quote
+    
+    Headers:
+    
+      authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJHQ1JEMkhKQjZPNUZMRkRXVEdUUDIzVEVLQkVUNU1WNUdLTUJENU1TM0pKMlBOQVk1RUZYTkQ0NiIsImlzcyI6Imh0dHBzOi8vZmVycnktbW9jay1hbmNob3Iub25yZW5kZXIuY29tL2F1dGgiLCJpYXQiOjE3OTc2MjU3MTksImV4cCI6MTc5NzYyOTMxOX0.6JNFpvEGI8SiaMH4aSdSrN5xaBvjFP-QkPfSgMmgIWM
+      content-type: application/json
+    
+  Body:
+  
+  {
+    sell_asset: 'stellar:EURC:GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO',
+    buy_asset: 'iso4217:TRY',
+    sell_amount: '100',
+    context: 'sep31',
+    buy_delivery_method: 'WIRE'
+  }
+  
+  Response:
+  
+    Status Code: 200
+    
+    Headers:
+    
+      alt-svc: h3=":443"; ma=86400
+      cf-cache-status: DYNAMIC
+      cf-ray: a6c0eb9519a99f11-FRA
+      connection: keep-alive
+      content-encoding: gzip
+      content-type: application/json; charset=utf-8
+      date: Fri, 18 Dec 2026 20:29:32 GMT
+      etag: W/"1c4-GPzyoYjxjPMZPHQNF+duYtF8vDc"
+      rndr-id: 6c97cd8e-da9e-4d37
+      server: cloudflare
+      transfer-encoding: chunked
+      vary: Accept-Encoding
+      x-powered-by: Express
+      x-render-origin-server: Render
+    
+    Body:
+    
+    {
+      id: 'mockq_mxtfyz603bg8',
+      expires_at: '2026-12-18T20:34:32.424Z',
+      price: '55.3500000',
+      total_price: '0.0181576355',
+      sell_asset: 'stellar:EURC:GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO',
+      buy_asset: 'iso4217:TRY',
+      sell_amount: '100.0000000',
+      buy_amount: '5507.3250000',
+      fee: {
+        total: '0.5000000',
+        asset: 'stellar:EURC:GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO',
+        details: [ { name: 'Mock anchor fee', amount: '0.5000000' } ]
+      }
+    }
+    
+✖ SEP-38 › POST /quote › quote amounts are correctly calculated
+  
+  Failure Type:
+  
+    failed dependency
+    
+  Description:
+  
+    A test dependency failed
+    
+    SEP: 38
+    Group: POST /quote
+    Assertion: returns a valid response
+    
+✖ SEP-38 › GET /quote › requires SEP-10 authentication
+  
+  Failure Type:
+  
+    missing expected context
+    
+  Description:
+  
+    The following test expected context 'sep38QuoteResponseObj':
+    
+    SEP: 38
+    Group: GET /quote
+    Assertion: requires SEP-10 authentication
+    
+✖ SEP-38 › GET /quote › can fetch an existing quote
+  
+  Failure Type:
+  
+    failed dependency
+    
+  Description:
+  
+    A test dependency failed
+    
+    SEP: 38
+    Group: POST /quote
+    Assertion: returns a valid response
+    
+✔ SEP-38 › GET /quote › returns a 404 for unknown quote IDs
+✖ SEP-31 › POST /transactions › [with SEP-38, quotes_required]  can create a transaction
+  
+  Failure Type:
+  
+    failed dependency
+    
+  Description:
+  
+    A test dependency failed
+    
+    SEP: 38
+    Group: POST /quote
+    Assertion: returns a valid response
+    
+✖ SEP-31 › GET /transactions/:id › [with SEP-38, quotes_required] can fetch a created transaction
+  
+  Failure Type:
+  
+    failed dependency
+    
+  Description:
+  
+    A test dependency failed
+    
+    SEP: 31
+    Group: POST /transactions
+    Assertion: [with SEP-38, quotes_required]  can create a transaction
+    
+✖ SEP-31 › GET /transactions/:id › [with SEP-38, quotes_required] response body complies with protocol schema
+  
+  Failure Type:
+  
+    failed dependency
+    
+  Description:
+  
+    A test dependency failed
+    
+    SEP: 31
+    Group: GET /transactions/:id
+    Assertion: [with SEP-38, quotes_required] can fetch a created transaction
+    
+
+Tests:       12 failed, 48 passed, 60 total
+Time:        56.232s
