@@ -1,4 +1,5 @@
 import { logger } from "./logger";
+import { reportAlert } from "./sentry";
 
 /**
  * Minimal, dependency-free failure-rate alerting (SOW Deliverable 2: "basic
@@ -49,12 +50,10 @@ export function recordFailure(route: string, code?: string): void {
   if (timestamps.length >= FAILURE_THRESHOLD) {
     if (!alerted.has(route)) {
       alerted.add(route);
-      logger.error({
-        route,
-        event: "alert.triggered",
-        code,
-        message: `${timestamps.length} failures on "${route}" within the last ${WINDOW_MS / 1000}s`,
-      });
+      const message = `${timestamps.length} failures on "${route}" within the last ${WINDOW_MS / 1000}s`;
+      logger.error({ route, event: "alert.triggered", code, message });
+      // Also surface to Sentry (no-op unless SENTRY_DSN is configured).
+      reportAlert(route, message, code);
     }
   } else {
     alerted.delete(route);
