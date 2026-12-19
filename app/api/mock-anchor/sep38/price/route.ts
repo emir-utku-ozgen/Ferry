@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { checkRateLimit, rateLimitResponse } from "@/lib/rateLimit";
 import { amountOutOfRange, EURC_ISSUER, getTryIssuerKeypair, MIN_EURC_AMOUNT, MAX_EURC_AMOUNT } from "@/lib/mockAnchor/config";
-import { getEurTryReferenceRate } from "@/lib/anchorCore/fxRate";
+import { getEurTryReferenceRate, referenceRateHeaders } from "@/lib/anchorCore/fxRate";
 import { eurcAsset, isTryAsset } from "@/lib/anchorCore/assets";
 import { priceEurcToTry } from "@/lib/anchorCore/pricing";
 
@@ -71,15 +71,18 @@ export async function GET(req: NextRequest) {
     buyAmount: buyAmountParam ? Number(buyAmountParam) : undefined,
   });
 
-  return NextResponse.json({
-    price: pricing.price,
-    total_price: pricing.totalPrice,
-    sell_amount: pricing.sellAmount,
-    buy_amount: pricing.buyAmount,
-    fee: { total: pricing.feeString, asset: eurcAsset(EURC_ISSUER), details: [{ name: "Mock anchor fee", amount: pricing.feeString }] },
-    // Reference rate kept distinct from the quoted transfer price.
-    reference_rate: rate.toFixed(7),
-    reference_rate_source: fx.rate.source,
-    reference_rate_as_of: fx.rate.asOf,
-  });
+  // Reference-rate provenance is surfaced via headers, NOT the body: the
+  // SEP-38 GET /price schema forbids additional properties, so source/as-of
+  // live in X-Reference-Rate-* headers instead (the body stays spec-clean;
+  // `price` already carries the quoted rate).
+  return NextResponse.json(
+    {
+      price: pricing.price,
+      total_price: pricing.totalPrice,
+      sell_amount: pricing.sellAmount,
+      buy_amount: pricing.buyAmount,
+      fee: { total: pricing.feeString, asset: eurcAsset(EURC_ISSUER), details: [{ name: "Mock anchor fee", amount: pricing.feeString }] },
+    },
+    { headers: referenceRateHeaders(fx.rate) }
+  );
 }

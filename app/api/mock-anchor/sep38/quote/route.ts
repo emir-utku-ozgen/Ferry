@@ -6,6 +6,7 @@ import { getEurTryReferenceRate } from "@/lib/anchorCore/fxRate";
 import { eurcAsset, isTryAsset } from "@/lib/anchorCore/assets";
 import { priceEurcToTry } from "@/lib/anchorCore/pricing";
 import { quotes, type MockQuote } from "@/lib/mockAnchor/state";
+import { sep38QuoteResponse } from "@/lib/mockAnchor/sep38Response";
 
 /**
  * POST /api/mock-anchor/sep38/quote — firm, executable, time-limited quote
@@ -86,5 +87,5 @@ export async function POST(req: NextRequest) {
     reference_rate_as_of: fx.rate.asOf,
   };
   await quotes.set(id, quote);
-  return NextResponse.json(quote);
+  return sep38QuoteResponse(quote);
 }

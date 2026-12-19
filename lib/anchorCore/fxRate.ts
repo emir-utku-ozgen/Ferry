@@ -177,6 +177,19 @@ export async function getEurTryReferenceRate(fetchImpl: typeof fetch = fetch): P
   return inflight;
 }
 
+/**
+ * Reference-rate provenance as HTTP headers. The SEP-38 price/quote response
+ * schemas forbid additional body properties, so the rate's source and
+ * publication date are surfaced to clients here instead of in the body.
+ */
+export function referenceRateHeaders(rate: FxReferenceRate): Record<string, string> {
+  return {
+    "X-Reference-Rate": rate.rate.toFixed(7),
+    "X-Reference-Rate-Source": rate.source,
+    "X-Reference-Rate-As-Of": rate.asOf,
+  };
+}
+
 /** Test-only: clears the in-memory cache. */
 export function resetEurTryRateCache(): void {
   cached = null;

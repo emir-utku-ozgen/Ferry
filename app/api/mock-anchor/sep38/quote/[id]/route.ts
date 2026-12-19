@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { checkRateLimit, rateLimitResponse } from "@/lib/rateLimit";
 import { verifyBearerToken } from "@/lib/mockAnchor/auth";
 import { quotes } from "@/lib/mockAnchor/state";
+import { sep38QuoteResponse } from "@/lib/mockAnchor/sep38Response";
 
 /**
  * GET /api/mock-anchor/sep38/quote/:id — retrieve a previously created firm
@@ -19,5 +20,5 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
   const { id } = await params;
   const quote = await quotes.get(id);
   if (!quote) return NextResponse.json({ error: "quote not found" }, { status: 404 });
-  return NextResponse.json(quote);
+  return sep38QuoteResponse(quote);
 }
