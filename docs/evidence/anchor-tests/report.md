@@ -1,5 +1,44 @@
 # SDF `stellar-anchor-tests` report — `tr-mock-anchor-remittance`
 
+> ## 2026-12-19 update — 54 / 60 (dynamic FX + unified core pass)
+>
+> After the dynamic EUR/TRY reference-rate work and anchor unification (see
+> [`docs/ANCHOR_ARCHITECTURE.md`](../../ANCHOR_ARCHITECTURE.md)), the suite was
+> re-run against the same live Render anchor:
+>
+> **54 / 60 passing** (up from 48/60).
+>
+> - **Real bug fixed this round:** `POST /sep38/quote` returned **200**; SEP-38
+>   requires **201 Created**. This had been mis-attributed to the price-direction
+>   gap before. Fixing it unblocked 6 tests (POST /quote valid response, GET
+>   /quote auth + fetch, and the SEP-31 `quotes_required` chain).
+> - **Schema stayed clean:** the live reference-rate provenance is exposed via
+>   `X-Reference-Rate-*` response headers, not body fields, because the SEP-38
+>   price/quote schemas forbid additional properties.
+>
+> **Remaining 6 failures, re-evaluated (both deliberately deferred):**
+> - **SEP-10 (4) — full on-chain signer-weight verification.** The mock trusts
+>   `WebAuth.readChallengeTx`'s structural validation and does not call
+>   `verifyChallengeTxThreshold` / `verifyChallengeTxSigners` against the
+>   account's Horizon-published signers. Implementing it is the recommended next
+>   hardening step, but it adds a Horizon dependency to the auth path that every
+>   transfer exercises, so it was left out of this FX-focused pass to avoid
+>   destabilising the verified working SEP-10 → quote → SEP-31 flow. Disclosed in
+>   code and README as a Testnet-harness simplification.
+> - **SEP-38 (2) — `price` direction.** The suite's price formula
+>   (`sell_amount − fee = price × buy_amount`) expects `price` as *sell per buy*
+>   (EURC per TRY ≈ 0.0182). This anchor — and Ferry's UI, which reads this field
+>   — uses the inverse, human-facing *buy per sell* (TRY per EURC ≈ 55). The
+>   fee-inclusive `total_price` **is** already in the spec direction. Flipping
+>   `price` is display-only (settlement uses `buy_amount`, not `price`) but would
+>   require a coordinated Ferry UI change, so it is deferred to protect the
+>   working, already-evidenced EUR→TRY flow. Accounts for GET /price and POST
+>   /quote "amounts calculated correctly".
+>
+> **Raw output:** [`raw-output-2026-12-19.txt`](raw-output-2026-12-19.txt). Everything below is the original 2026-12-18 write-up.
+
+---
+
 **Date:** 2026-12-18
 **Target:** `https://ferry-mock-anchor.onrender.com` (public, MIT-licensed, standalone repo — [`tr-mock-anchor-remittance`](https://github.com/emir-utku-ozgen/tr-mock-anchor-remittance))
 **Tool:** `@stellar/anchor-tests` CLI, `npx stellar-anchor-tests --seps 1 10 12 31 38 --asset-code EURC`

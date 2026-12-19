@@ -388,6 +388,79 @@ Unlike §8–§11 (all against instances that generate a fresh signing/issuer ke
 
 ---
 
+## 13. Dynamic EUR/TRY Reference Rate + Unified Anchor Core (2026-12-19)
+
+The fixed 55.35 EUR/TRY rate was removed. Both anchor deployments now price at
+a live ECB reference rate (Frankfurter v2 primary, v1 redundancy) via one
+shared core (`lib/anchorCore` canonical; `anchorCore.js` vendored to the Render
+repo — see `docs/ANCHOR_ARCHITECTURE.md`). There is no fixed fallback: with no
+fresh rate the SEP-38 endpoints return 503 rather than an invented price.
+
+### 13.1 Live dynamic rate — verified on both deployments (2026-12-19)
+
+Same request, same live rate on both — proving the shared core and that
+production (Vercel) is no longer on a fixed rate:
+
+| Deployment | `GET /sep38/price` (1 EURC → TRY) | `X-Reference-Rate-Source` | `X-Reference-Rate-As-Of` |
+|---|---|---|---|
+| Vercel (prod) `ferry-kappa-ten.vercel.app` | `price 55.0070000`, `buy_amount 54.7319650` | `frankfurter-v2` | `2026-12-20` |
+| Render (staging) `ferry-mock-anchor.onrender.com` | `price 55.0070000`, `buy_amount 54.7319650` | `frankfurter-v2` | `2026-12-20` |
+
+Reference-rate provenance is in `X-Reference-Rate-*` headers (the SEP-38 body
+schema forbids extra properties); `price` is the quoted rate and `total_price`
+the fee-inclusive ratio.
+
+### 13.2 Full SEP-10/12/38/31 flow at the live rate — Render (2026-12-19)
+
+Scripted end-to-end against the Render anchor with a self-controlled Testnet
+keypair (`GCRD2HJB6O5FLFDWTGTP23TEKBET5MV5GKMBD5MS3JJ2PNAY5EFXND46`): SEP-10
+auth → SEP-12 KYC → three live-rate firm quotes → SEP-31 transactions created,
+each returning a settlement account + memo. `GET /sep38/quote/:id` re-fetch
+verified for each.
+
+| sell (EURC) | quote id | price (TRY/EURC) | total_price | buy (TRY) | SEP-31 tx id |
+|---|---|---|---|---|---|
+| 0.3 | `mockq_mxu1kxmttg6p` | 55.0070000 | 0.0182708587 | 16.4195895 | `oyud9ud3` |
+| 0.2 | `mockq_mxu1ky7t9ssx` | 55.0070000 | 0.0182708587 | 10.9463930 | `mingm9d6` |
+| 0.1 | `mockq_mxu1kypkzcpx` | 55.0070000 | 0.0182708587 | 5.4731965 | `dflyws3z` |
+
+All three quotes carry `reference_rate_source=frankfurter-v2`,
+`reference_rate_as_of=2026-12-20`. Settlement account (Render signing key):
+`GANZGLYN6C56TBXXRK5JHZHVXJSPDL55Y5GL3CMYBB4ONFLZHXYJUDKK`.
+
+### 13.3 SDF anchor-tests: 54/60 (up from 48/60)
+
+Re-run against Render after this work: **54/60** (see
+`docs/evidence/anchor-tests/report.md` and `raw-output-2026-12-19.txt`). The
+improvement is a real fix — `POST /sep38/quote` now returns 201 Created. The
+remaining 6 are the two documented, deliberately-deferred gaps (SEP-10 full
+signer-weight verification ×4; SEP-38 `price` direction ×2).
+
+### 13.4 On-chain payment leg — pending an EURC-funded signer
+
+§13.2 proves the flow through SEP-31 transaction creation at the live rate. The
+final on-chain EURC payment + settlement (a new Horizon hash like §8/§12) was
+**not** completed this round: it needs an EURC-funded sender whose secret is
+available to sign, and none was. An EURC trustline was added to the
+self-controlled signer `GCRD2...` (trustline tx
+`c3c8b771bfdfbe604291727eb3b071e3077aa50c8fc842c33f8077937ae326e3`) so the leg
+can be finished as soon as that account holds EURC. Not inventing hashes for a
+payment that did not run.
+
+### 13.5 Production SEP-12 Redis (Upstash) outage — pre-existing, blocks prod transfers
+
+While verifying production, the embedded anchor's `/health` reports
+`state_store: "redis"`, and both `GET` and `PUT /sep12/customer` return HTTP
+500 (empty body) — i.e. the Upstash Redis the production store depends on is
+unreachable/unauthorized. This is independent of this session's changes (the
+SEP-12 route and the store were not touched) and blocks the full SEP-31 flow on
+**production** specifically. Render (in-memory store) is unaffected, which is
+why §13.2 was run there. Fix is operator-side: reconnect/repair the Upstash
+integration (or its `KV_REST_API_URL`/`KV_REST_API_TOKEN`) in Vercel — not
+readable or settable from here.
+
+---
+
 ## Failure scenarios requested but not genuinely reproducible against this anchor
 
 Being direct about this rather than inventing results:

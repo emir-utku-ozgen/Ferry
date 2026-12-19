@@ -1,0 +1,157 @@
+✔ SEP-1 › TOML Tests › the TOML file exists at ./well-known/stellar.toml
+✔ SEP-1 › TOML Tests › the file has a size less than 100KB
+✔ SEP-1 › TOML Tests › has a valid network passphrase
+✔ SEP-1 › TOML Tests › has a valid CURRENCIES section
+✔ SEP-1 › TOML Tests › all URLs are HTTPS and end without slashes
+✔ SEP-10 › TOML Tests › has a valid WEB_AUTH_ENDPOINT in the TOML file
+✔ SEP-10 › TOML Tests › has valid SIGNING_KEY
+✔ SEP-10 › GET /auth › returns a valid GET /auth response
+✔ SEP-10 › GET /auth › rejects requests with no 'account' parameter
+✔ SEP-10 › GET /auth › rejects requests with an invalid 'account' parameter
+✔ SEP-10 › POST /auth › returns a valid JWT
+✔ SEP-10 › POST /auth › accepts JSON requests
+✔ SEP-10 › POST /auth › fails with no 'transaction' key in the body
+✖ SEP-10 › POST /auth › fails if the challenge is not signed by the client
+  
+  Failure Type:
+  
+    unexpected status code
+    
+  Description:
+  
+    A 400 Bad Request is expected if the challenge  is not signed by the client.
+    
+    Expected: 400
+    Received: 200
+    
+  Resource Links:
+  
+    SEP-10 Response: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0010.md#response-1
+    
+✔ SEP-10 › POST /auth › fails if the 'transaction' value is invalid
+✔ SEP-10 › POST /auth › fails if the challenge is not signed by SIGNING_KEY
+✖ SEP-10 › POST /auth › fails if a challenge for a nonexistent account has extra client signatures
+  
+  Failure Type:
+  
+    unexpected status code
+    
+  Description:
+  
+    A 400 Bad Request is expected if the challenge has extra signatures.
+    
+    Expected: 400
+    Received: 200
+    
+  Resource Links:
+  
+    SEP-10 Challenge Verification: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0010.md#verification
+    
+✖ SEP-10 › Account Signer Support › fails if the challenge signature weight is less than the account's medium threshold
+  
+  Failure Type:
+  
+    unexpected status code
+    
+  Description:
+  
+    A 400 Bad Request is expected if the signature weight on the challenge is not greater than or equal to the account's medium threshold.
+    
+    Expected: 400
+    Received: 200
+    
+  Resource Links:
+  
+    SEP-10 Challenge Verification: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0010.md#verification
+    
+✔ SEP-10 › Account Signer Support › succeeds with a signature from a non-master signer
+✖ SEP-10 › Account Signer Support › fails for challenges signed more than once by the same signer
+  
+  Failure Type:
+  
+    unexpected status code
+    
+  Description:
+  
+    The weight of a signer's signature should only be used once when calculating the cumulative weight of the signatures on a challenge. Not checking for duplicate signatures enables a signer to get a token that can be used for operations the signer is not authenticated to perform without signatures from other signers.
+    
+    Expected: 400
+    Received: 200
+    
+  Resource Links:
+  
+    SEP-10 Challenge Verification: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0010.md#verification
+    
+✔ SEP-10 › Account Signer Support › returns a token for challenges with sufficient signatures from multiple non-master signers
+✔ SEP-12 › TOML Tests › has KYC_SERVER attribute
+✔ SEP-12 › PUT /customer › requires a SEP-10 JWT
+✔ SEP-12 › PUT /customer › can create a customer
+✔ SEP-12 › PUT /customer › memos differentiate customers registered by the same account
+✔ SEP-12 › GET /customer › requires a SEP-10 JWT
+✔ SEP-12 › GET /customer › has a valid schema for a new customer
+✔ SEP-12 › GET /customer › can retrieve customer using 'id'
+✔ SEP-12 › GET /customer › can retrieve customer using SEP-10 token
+✔ SEP-12 › DELETE /customer › requires a SEP-10 JWT
+✔ SEP-12 › DELETE /customer › can delete a customer
+✔ SEP-31 › TOML Tests › has DIRECT_PAYMENT_SERVER attribute
+✔ SEP-31 › GET /info › matches the expected schema
+✔ SEP-31 › GET /info › has expected asset enabled
+✔ SEP-31 › GET /info › check optional transaction 'fields'
+✔ SEP-31 › POST /transactions › requires a SEP-10 JWT
+✔ SEP-31 › POST /transactions › can create a transaction
+✔ SEP-31 › POST /transactions › returns 400 when no amount is given
+✔ SEP-31 › POST /transactions › returns 400 when no asset_code is given
+✔ SEP-31 › GET /transactions/:id › can fetch a created transaction
+✔ SEP-31 › GET /transactions/:id › response body complies with protocol schema
+✔ SEP-31 › GET /transactions/:id › returns 404 for a non-existent transaction
+✔ SEP-38 › TOML Tests › has an ANCHOR_QUOTE_SERVER attribute
+✔ SEP-38 › GET /info › returns a valid info response
+✔ SEP-38 › GET /prices › returns a valid response
+✔ SEP-38 › GET /prices › allows off-chain assets as 'sell_asset'
+✔ SEP-38 › GET /prices › specifying delivery method is optional
+✔ SEP-38 › GET /price › returns a valid response with
+✖ SEP-38 › GET /price › returned amounts are calculated correctly
+  
+  Failure Type:
+  
+    amounts and price don't match
+    
+  Description:
+  
+    The amounts returned in the response do not add up. 
+    Formula "sell_amount - fee = price * buy_amount" is not true for the number of decimals (2) required:
+    	100 - 0.5 != 55.007 * 5473.1965
+    
+  Resource Links:
+  
+    Price formulas: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0038.md#price-formulas
+    
+✔ SEP-38 › GET /price › accepts the 'buy_amount' parameter with
+✔ SEP-38 › GET /price › specifying delivery method is optional with
+✔ SEP-38 › POST /quote › requires SEP-10 authentication
+✔ SEP-38 › POST /quote › returns a valid response
+✖ SEP-38 › POST /quote › quote amounts are correctly calculated
+  
+  Failure Type:
+  
+    amounts and price don't match
+    
+  Description:
+  
+    The amounts returned in the response do not add up. 
+    Formula "sell_amount - fee = price * buy_amount" is not true for the number of decimals (2) required:
+    	100 - 0.5000000 != 55.0070000 * 5473.1965
+    
+  Resource Links:
+  
+    Price formulas: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0038.md#price-formulas
+    
+✔ SEP-38 › GET /quote › requires SEP-10 authentication
+✔ SEP-38 › GET /quote › can fetch an existing quote
+✔ SEP-38 › GET /quote › returns a 404 for unknown quote IDs
+✔ SEP-31 › POST /transactions › [with SEP-38, quotes_required]  can create a transaction
+✔ SEP-31 › GET /transactions/:id › [with SEP-38, quotes_required] can fetch a created transaction
+✔ SEP-31 › GET /transactions/:id › [with SEP-38, quotes_required] response body complies with protocol schema
+
+Tests:       6 failed, 54 passed, 60 total
+Time:        55.075s
