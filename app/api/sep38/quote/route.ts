@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
     // the `transferId` every subsequent KYC/deposit/transfer event
     // correlates against in the audit trail (GET /api/audit/[transferId]).
     logger.info({ route: "sep38-quote", event: "sep38.quote.locked", transferId: quote.id, status: 200 });
-    recordAuditEvent(quote.id, "quote.locked", { detail: `${quote.sell_amount} ${quote.sell_asset} -> ${quote.buy_amount} ${quote.buy_asset}` });
+    await recordAuditEvent(quote.id, "quote.locked", { detail: `${quote.sell_amount} ${quote.sell_asset} -> ${quote.buy_amount} ${quote.buy_asset}` });
     return NextResponse.json(quote);
   } catch (err) {
     const { status, body } = toApiErrorResponse(err, "Unknown SEP-38 error");

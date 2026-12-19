@@ -39,7 +39,7 @@ export async function GET(req: NextRequest) {
   try {
     const transaction = await getTransactionStatus(domain, token, id);
     if (transferId) {
-      recordAuditEvent(transferId, "sep24.transaction.polled", { status: String(transaction.status ?? "") });
+      await recordAuditEvent(transferId, "sep24.transaction.polled", { status: String(transaction.status ?? "") });
     }
     return NextResponse.json(transaction);
   } catch (err) {
