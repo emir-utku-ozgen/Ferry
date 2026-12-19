@@ -87,5 +87,6 @@ export async function POST(req: NextRequest) {
     reference_rate_as_of: fx.rate.asOf,
   };
   await quotes.set(id, quote);
-  return sep38QuoteResponse(quote);
+  // SEP-38 POST /quote returns 201 Created.
+  return sep38QuoteResponse(quote, 201);
 }

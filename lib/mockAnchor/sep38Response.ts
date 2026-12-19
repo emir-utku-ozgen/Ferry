@@ -8,11 +8,11 @@ import type { MockQuote } from "@/lib/mockAnchor/state";
  * carries only protocol fields (id, expires_at, price, total_price, assets,
  * amounts, fee).
  */
-export function sep38QuoteResponse(quote: MockQuote): NextResponse {
+export function sep38QuoteResponse(quote: MockQuote, status = 200): NextResponse {
   const { reference_rate, reference_rate_source, reference_rate_as_of, ...body } = quote;
   const headers: Record<string, string> = {};
   if (reference_rate) headers["X-Reference-Rate"] = reference_rate;
   if (reference_rate_source) headers["X-Reference-Rate-Source"] = reference_rate_source;
   if (reference_rate_as_of) headers["X-Reference-Rate-As-Of"] = reference_rate_as_of;
-  return NextResponse.json(body, { headers });
+  return NextResponse.json(body, { status, headers });
 }
