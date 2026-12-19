@@ -457,17 +457,27 @@ at a live ECB reference rate. (Done on Render because production's SEP-12 is
 blocked by the Upstash outage in §13.5; the anchor logic is identical by the
 shared core, so this exercises the same code path production runs.)
 
-### 13.5 Production SEP-12 Redis (Upstash) outage — pre-existing, blocks prod transfers
+### 13.5 Production store Upstash outage — RESOLVED by migrating to Postgres
 
-While verifying production, the embedded anchor's `/health` reports
-`state_store: "redis"`, and both `GET` and `PUT /sep12/customer` return HTTP
-500 (empty body) — i.e. the Upstash Redis the production store depends on is
-unreachable/unauthorized. This is independent of this session's changes (the
-SEP-12 route and the store were not touched) and blocks the full SEP-31 flow on
-**production** specifically. Render (in-memory store) is unaffected, which is
-why §13.2 was run there. Fix is operator-side: reconnect/repair the Upstash
-integration (or its `KV_REST_API_URL`/`KV_REST_API_TOKEN`) in Vercel — not
-readable or settable from here.
+**Was:** the embedded anchor's `/health` reported `state_store: "redis"` and
+every store write (`PUT /sep12/customer`, `POST /sep38/quote`, `POST
+/sep31/transactions`) returned HTTP 500 — the Upstash Redis the production
+store depended on was unreachable. Read-only endpoints (`/sep38/price`) stayed
+up, which isolated it to the store's write path.
+
+**Fix (2026-12-19):** the embedded anchor store (`lib/mockAnchor/store.ts`) was
+given a Postgres backend and now prefers it when `DATABASE_URL` is set —
+reusing the same database D3's audit trail / idempotency use (PR #12). With
+`DATABASE_URL` configured in Vercel, production `/api/mock-anchor/health` now
+reports `state_store: "postgres"` and the broken Upstash is bypassed entirely.
+
+**Verified live on production (2026-12-19)** with a self-controlled SEP-10
+keypair: SEP-10 → SEP-12 KYC (200) → SEP-38 quote (`mockq_mxv1606yjy1v` @ live
+55.012) → SEP-31 create (200) all succeed, and the orchestrator's D3 **Postgres
+audit trail** round-trips (`quote.locked` + `sep31.transaction.*` events read
+back via `GET /api/audit/:id`). `GET /api/health` reports `db: "connected"`.
+The on-chain EURC payment leg is the only remaining step and is a wallet/signer
+concern (see §13.4), not a server one.
 
 ---
 
