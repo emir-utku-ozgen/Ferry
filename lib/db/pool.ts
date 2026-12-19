@@ -62,6 +62,15 @@ CREATE TABLE IF NOT EXISTS idempotency_cache (
   stored_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS idempotency_cache_stored_at_idx ON idempotency_cache (stored_at);
+
+CREATE TABLE IF NOT EXISTS mock_anchor_kv (
+  collection TEXT NOT NULL,
+  key TEXT NOT NULL,
+  value JSONB NOT NULL,
+  expires_at TIMESTAMPTZ,
+  PRIMARY KEY (collection, key)
+);
+CREATE INDEX IF NOT EXISTS mock_anchor_kv_expires_idx ON mock_anchor_kv (expires_at);
 `;
 
 /**
