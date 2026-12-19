@@ -18,7 +18,8 @@ export async function POST(req: NextRequest) {
   if (!rateLimit.allowed) return rateLimitResponse(rateLimit);
 
   const auth = verifyBearerToken(req);
-  if (!auth) return NextResponse.json({ error: "Missing Bearer token" }, { status: 401 });
+  // SEP-31 requires 403 for a missing/invalid token (unlike SEP-12's 401).
+  if (!auth) return NextResponse.json({ error: "Missing or invalid Bearer token" }, { status: 403 });
 
   let body: { amount?: string; asset_code?: string; quote_id?: string };
   try {
@@ -90,10 +91,14 @@ export async function POST(req: NextRequest) {
   };
   await transactions.set(id, tx);
 
-  return NextResponse.json({
-    id,
-    stellar_account_id: signingKeypair.publicKey(),
-    stellar_memo_type: "text",
-    stellar_memo: id,
-  });
+  // SEP-31 POST /transactions returns 201 Created.
+  return NextResponse.json(
+    {
+      id,
+      stellar_account_id: signingKeypair.publicKey(),
+      stellar_memo_type: "text",
+      stellar_memo: id,
+    },
+    { status: 201 }
+  );
 }

@@ -16,12 +16,11 @@ import { getHorizonServer, EURC_ISSUER, HOME_DOMAIN, isLocalHostname } from "@/l
 
 export const EMBEDDED_MOCK_ANCHOR_ENABLED = process.env.NEXT_PUBLIC_ENABLE_EMBEDDED_MOCK_ANCHOR === "true";
 
-// The embedded anchor now quotes at a live EUR/TRY reference rate — see
-// lib/mockAnchor/fxRate.ts. This fixed value is only the last-resort
-// fallback when every live source is unreachable, and still mirrors
-// mock-anchor/server.js's own MOCK_EURC_TRY_RATE (the standalone server
-// keeps the fixed rate).
-export const MOCK_EURC_TRY_RATE = 55.35;
+// The embedded anchor quotes strictly at a live EUR/TRY *reference* rate —
+// see lib/anchorCore/fxRate.ts. There is deliberately no fixed-rate fallback
+// (the former MOCK_EURC_TRY_RATE = 55.35 was removed in D1): if no fresh
+// reference rate is available, SEP-38 refuses to quote (503) rather than
+// pricing at a stale or invented rate.
 
 // Testnet-friendly amount range — see mock-anchor/server.js's own comment:
 // real Testnet EURC is scarce, so the minimum stays low enough that

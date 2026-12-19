@@ -42,6 +42,12 @@ export interface MockQuote {
   sell_amount: string;
   buy_amount: string;
   fee: Sep38Fee;
+  /** SEP-38 fee-inclusive ratio (sell per buy). */
+  total_price?: string;
+  /** The live reference rate this quote was locked at, kept distinct from `price`. */
+  reference_rate?: string;
+  reference_rate_source?: string;
+  reference_rate_as_of?: string | null;
 }
 
 export type MockTransactionStatus = "pending_receiver" | "completed";

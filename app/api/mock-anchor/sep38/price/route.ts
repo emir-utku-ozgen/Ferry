@@ -1,14 +1,18 @@
 import { NextRequest, NextResponse } from "next/server";
 import { checkRateLimit, rateLimitResponse } from "@/lib/rateLimit";
 import { amountOutOfRange, EURC_ISSUER, getTryIssuerKeypair, MIN_EURC_AMOUNT, MAX_EURC_AMOUNT } from "@/lib/mockAnchor/config";
-import { getEurTryRate } from "@/lib/mockAnchor/fxRate";
+import { getEurTryReferenceRate } from "@/lib/anchorCore/fxRate";
+import { eurcAsset, isTryAsset } from "@/lib/anchorCore/assets";
+import { priceEurcToTry } from "@/lib/anchorCore/pricing";
 
 /**
  * GET /api/mock-anchor/sep38/price — unauthenticated indicative price.
- * Direct port of mock-anchor/server.js's `/sep38/price` handler: this mock
- * anchor only ever quotes EURC -> TRY, at the live EUR/TRY reference rate
- * from lib/mockAnchor/fxRate.ts (TRY itself is still a simulated asset) —
- * see CORRIDOR_VERIFICATION.md §5.
+ * Shares its logic with the standalone Render anchor via lib/anchorCore: this
+ * mock anchor only ever quotes EURC -> TRY, at the live EUR/TRY *reference*
+ * rate (lib/anchorCore/fxRate.ts, ECB via Frankfurter). TRY itself is still a
+ * simulated asset — see CORRIDOR_VERIFICATION.md §5. If no fresh reference
+ * rate is available the request is refused (503) rather than priced at a
+ * stale or invented rate.
  */
 export async function GET(req: NextRequest) {
   const rateLimit = checkRateLimit(req, "mock-anchor-sep38-price");
@@ -27,35 +31,55 @@ export async function GET(req: NextRequest) {
     );
   }
 
-  const tryIssuerKeypair = getTryIssuerKeypair();
-  if (sellAsset !== `stellar:EURC:${EURC_ISSUER}` || buyAsset !== `stellar:TRY:${tryIssuerKeypair.publicKey()}`) {
+  const tryIssuer = getTryIssuerKeypair().publicKey();
+  if (sellAsset !== eurcAsset(EURC_ISSUER) || !isTryAsset(buyAsset, tryIssuer)) {
     return NextResponse.json(
       { error: "sell_asset or buy_asset not found — this mock anchor only quotes EURC -> TRY" },
       { status: 404 }
     );
   }
 
-  const fx = await getEurTryRate();
-  const rate = fx.rate;
-  const sellAmt = sellAmountParam ? Number(sellAmountParam) : Number(buyAmountParam) / rate;
-  if (amountOutOfRange(sellAmt)) {
+  const fx = await getEurTryReferenceRate();
+  if (!fx.ok) {
     return NextResponse.json(
       {
-        error: sellAmt < MIN_EURC_AMOUNT ? "too_small" : "too_large",
+        error: "rate_unavailable",
+        message:
+          fx.reason === "stale"
+            ? "No sufficiently fresh EUR/TRY reference rate is available; refusing to quote."
+            : "The EUR/TRY reference rate source is unreachable; refusing to quote.",
+      },
+      { status: 503 }
+    );
+  }
+  const rate = fx.rate.rate;
+
+  const probeSell = sellAmountParam ? Number(sellAmountParam) : Number(buyAmountParam) / rate;
+  if (amountOutOfRange(probeSell)) {
+    return NextResponse.json(
+      {
+        error: probeSell < MIN_EURC_AMOUNT ? "too_small" : "too_large",
         message: `sell_amount must be between ${MIN_EURC_AMOUNT} and ${MAX_EURC_AMOUNT} EURC`,
       },
       { status: 400 }
     );
   }
 
-  const buyAmt = sellAmountParam ? Number(sellAmountParam) * rate : Number(buyAmountParam);
-  const fee = (sellAmt * 0.005).toFixed(7);
+  const pricing = priceEurcToTry({
+    referenceRate: rate,
+    sellAmount: sellAmountParam ? Number(sellAmountParam) : undefined,
+    buyAmount: buyAmountParam ? Number(buyAmountParam) : undefined,
+  });
+
   return NextResponse.json({
-    price: rate.toFixed(7),
-    sell_amount: sellAmt.toFixed(7),
-    buy_amount: (buyAmt - Number(fee) * rate).toFixed(7),
-    fee: { total: fee, asset: `stellar:EURC:${EURC_ISSUER}`, details: [{ name: "Mock anchor fee", amount: fee }] },
-    rate_source: fx.source,
-    rate_as_of: fx.asOf,
+    price: pricing.price,
+    total_price: pricing.totalPrice,
+    sell_amount: pricing.sellAmount,
+    buy_amount: pricing.buyAmount,
+    fee: { total: pricing.feeString, asset: eurcAsset(EURC_ISSUER), details: [{ name: "Mock anchor fee", amount: pricing.feeString }] },
+    // Reference rate kept distinct from the quoted transfer price.
+    reference_rate: rate.toFixed(7),
+    reference_rate_source: fx.rate.source,
+    reference_rate_as_of: fx.rate.asOf,
   });
 }
