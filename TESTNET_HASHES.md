@@ -436,16 +436,26 @@ improvement is a real fix — `POST /sep38/quote` now returns 201 Created. The
 remaining 6 are the two documented, deliberately-deferred gaps (SEP-10 full
 signer-weight verification ×4; SEP-38 `price` direction ×2).
 
-### 13.4 On-chain payment leg — pending an EURC-funded signer
+### 13.4 On-chain payment leg — COMPLETED at the live rate (2026-12-19)
 
-§13.2 proves the flow through SEP-31 transaction creation at the live rate. The
-final on-chain EURC payment + settlement (a new Horizon hash like §8/§12) was
-**not** completed this round: it needs an EURC-funded sender whose secret is
-available to sign, and none was. An EURC trustline was added to the
-self-controlled signer `GCRD2...` (trustline tx
-`c3c8b771bfdfbe604291727eb3b071e3077aa50c8fc842c33f8077937ae326e3`) so the leg
-can be finished as soon as that account holds EURC. Not inventing hashes for a
-payment that did not run.
+Three real on-chain EUR(EURC) → TRY transfers, settled end-to-end against the
+Render anchor at the **live** reference rate (55.0070000, `frankfurter-v2`,
+as-of 2026-12-20). Sender `GCRD2HJB6O5FLFDWTGTP23TEKBET5MV5GKMBD5MS3JJ2PNAY5EFXND46`
+(EURC trustline tx `c3c8b771bfdfbe604291727eb3b071e3077aa50c8fc842c33f8077937ae326e3`),
+settlement account `GANZGLYN6C56TBXXRK5JHZHVXJSPDL55Y5GL3CMYBB4ONFLZHXYJUDKK`.
+Each payment carries the SEP-31 transaction memo; the anchor marked each
+`completed`. All three independently re-verified `successful: true` on Horizon.
+
+| sell (EURC) | → TRY | quote id | memo | payment hash (Stellar Expert) | SEP-31 status |
+|---|---|---|---|---|---|
+| 0.3 | 16.4195895 | `mockq_mxu2mmsviheu` | `tirifgzm` | [`1106ff566ab8ada8067736b8190f8c961943d734efc30fe7a3f0fcc65929f1de`](https://stellar.expert/explorer/testnet/tx/1106ff566ab8ada8067736b8190f8c961943d734efc30fe7a3f0fcc65929f1de) | completed |
+| 0.2 | 10.9463930 | `mockq_mxu2mssxvxlf` | `c5iom1te` | [`1061ea2b7588c0f145efde2f32955424966c7daab216742a12118b543b57223e`](https://stellar.expert/explorer/testnet/tx/1061ea2b7588c0f145efde2f32955424966c7daab216742a12118b543b57223e) | completed |
+| 0.1 | 5.4731965 | `mockq_mxu2n29qj296` | `j4euc7fp` | [`fe8dd2748aebc146832d462423e49a4a1ebb9a222bcb781fd04c4a576b9dd10e`](https://stellar.expert/explorer/testnet/tx/fe8dd2748aebc146832d462423e49a4a1ebb9a222bcb781fd04c4a576b9dd10e) | completed |
+
+These supersede §12's fixed-rate (55.35) transfers: same corridor, now priced
+at a live ECB reference rate. (Done on Render because production's SEP-12 is
+blocked by the Upstash outage in §13.5; the anchor logic is identical by the
+shared core, so this exercises the same code path production runs.)
 
 ### 13.5 Production SEP-12 Redis (Upstash) outage — pre-existing, blocks prod transfers
 
