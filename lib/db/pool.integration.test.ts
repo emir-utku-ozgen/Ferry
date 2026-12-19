@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { isDbEnabled, pingDb, query } from "./pool";
 import { recordAuditEvent, getAuditTrail } from "@/lib/auditTrail";
 import { getIdempotentResponse, storeIdempotentResponse } from "@/lib/idempotency";
+import { createCollection, storeBackend } from "@/lib/mockAnchor/store";
 
 /**
  * Real-Postgres integration tests. Skipped unless DATABASE_URL is set, so a
@@ -40,5 +41,26 @@ describe.skipIf(!process.env.DATABASE_URL)("Postgres-backed stores (integration)
       [key, 200, JSON.stringify({ stale: true })]
     );
     expect(await getIdempotentResponse(key)).toBeNull();
+  });
+
+  it("backs the mock-anchor store with Postgres (set/get/delete + TTL)", async () => {
+    expect(storeBackend()).toBe("postgres");
+    const ns = `ittest-${Date.now()}`;
+    const c = createCollection<{ status: string }>(ns, 3600);
+    await c.set("a", { status: "ACCEPTED" });
+    expect(await c.get("a")).toEqual({ status: "ACCEPTED" });
+    // Fresh object each read (no shared mutation), like the other backends.
+    const read = await c.get("a");
+    read!.status = "mutated-without-save";
+    expect(await c.get("a")).toEqual({ status: "ACCEPTED" });
+    await c.delete("a");
+    expect(await c.get("a")).toBeUndefined();
+
+    // An expired entry is not returned.
+    await query(
+      "INSERT INTO mock_anchor_kv (collection, key, value, expires_at) VALUES ($1, $2, $3::jsonb, now() - interval '1 minute')",
+      [ns, "stale", JSON.stringify({ status: "OLD" })]
+    );
+    expect(await c.get("stale")).toBeUndefined();
   });
 });

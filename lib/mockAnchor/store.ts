@@ -5,13 +5,17 @@
  * On Vercel each request can land on a different serverless instance, so
  * process-local `Map`s lose data mid-flow: a SEP-12 record saved on one
  * instance is invisible to the SEP-31 request that lands on another
- * ("Sender KYC not accepted — complete SEP-12 first"). When an Upstash
- * Redis database is connected (Vercel Marketplace → Upstash, which injects
- * KV_REST_API_URL / KV_REST_API_TOKEN or UPSTASH_REDIS_REST_URL /
- * UPSTASH_REDIS_REST_TOKEN), every instance shares one store. Without
- * those variables (local `next dev`, a single long-lived process) it falls
- * back to an in-memory Map, the previous behaviour.
+ * ("Sender KYC not accepted — complete SEP-12 first"). A shared store fixes
+ * that. Backend is chosen by priority:
+ *   1. Postgres, when `DATABASE_URL` is set (lib/db/pool.ts) — the same
+ *      database D3's audit trail / idempotency use, so one managed datastore
+ *      covers everything and there's no second service to keep alive.
+ *   2. Upstash Redis, when KV_REST_API_URL/TOKEN or UPSTASH_REDIS_REST_URL/
+ *      TOKEN are set (legacy — kept so existing deployments keep working).
+ *   3. In-memory Map (local `next dev`, a single long-lived process, tests).
  */
+
+import { isDbEnabled, query } from "@/lib/db/pool";
 
 export interface Collection<T> {
   get(key: string): Promise<T | undefined>;
@@ -30,7 +34,8 @@ function redisConfig(): RedisConfig | null {
   return url && token ? { url: url.replace(/\/+$/, ""), token } : null;
 }
 
-export function storeBackend(): "redis" | "memory" {
+export function storeBackend(): "postgres" | "redis" | "memory" {
+  if (isDbEnabled()) return "postgres";
   return redisConfig() ? "redis" : "memory";
 }
 
@@ -83,15 +88,53 @@ function memoryCollection<T>(): Collection<T> {
 }
 
 /**
+ * Postgres-backed collection (lib/db/pool.ts), keyed by (collection, key)
+ * with a per-entry `expires_at`. Expiry is enforced on read so a stale row is
+ * never returned; expired rows are swept opportunistically on write. Each
+ * read returns a fresh object (JSONB is re-parsed per query), so the same
+ * mutate-then-save contract as the Redis/memory backends holds.
+ */
+function pgCollection<T>(namespace: string, ttlSeconds: number): Collection<T> {
+  return {
+    async get(key) {
+      const rows = await query<{ value: T }>(
+        "SELECT value FROM mock_anchor_kv WHERE collection = $1 AND key = $2 AND (expires_at IS NULL OR expires_at > now())",
+        [namespace, key]
+      );
+      return rows.length ? rows[0].value : undefined;
+    },
+    async set(key, value) {
+      await query(
+        `INSERT INTO mock_anchor_kv (collection, key, value, expires_at)
+         VALUES ($1, $2, $3::jsonb, now() + make_interval(secs => $4))
+         ON CONFLICT (collection, key) DO UPDATE SET value = EXCLUDED.value, expires_at = EXCLUDED.expires_at`,
+        [namespace, key, JSON.stringify(value), ttlSeconds]
+      );
+      if (Math.random() < 0.01) {
+        await query("DELETE FROM mock_anchor_kv WHERE expires_at IS NOT NULL AND expires_at < now()", []);
+      }
+    },
+    async delete(key) {
+      await query("DELETE FROM mock_anchor_kv WHERE collection = $1 AND key = $2", [namespace, key]);
+    },
+  };
+}
+
+/**
  * A named collection. The backend is chosen on first use, so env vars
- * added after a module is imported (tests) are still respected.
+ * added after a module is imported (tests) are still respected. Priority:
+ * Postgres (DATABASE_URL) → Upstash Redis → in-memory.
  */
 export function createCollection<T>(namespace: string, ttlSeconds: number): Collection<T> {
   let impl: Collection<T> | null = null;
   const resolve = () => {
     if (!impl) {
-      const config = redisConfig();
-      impl = config ? redisCollection<T>(namespace, ttlSeconds, config) : memoryCollection<T>();
+      if (isDbEnabled()) {
+        impl = pgCollection<T>(namespace, ttlSeconds);
+      } else {
+        const config = redisConfig();
+        impl = config ? redisCollection<T>(namespace, ttlSeconds, config) : memoryCollection<T>();
+      }
     }
     return impl;
   };
