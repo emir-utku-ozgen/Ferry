@@ -32,7 +32,7 @@ export async function withInstrumentation(
   const cacheKey = idempotencyKey ? `${routeName}:${idempotencyKey}` : null;
 
   if (cacheKey) {
-    const cached = getIdempotentResponse(cacheKey);
+    const cached = await getIdempotentResponse(cacheKey);
     if (cached) {
       logger.info({ route: routeName, event: `${event}.replayed`, transferId, status: cached.status });
       return NextResponse.json(cached.body, { status: cached.status, headers: { "X-Idempotent-Replay": "true" } });
@@ -46,13 +46,13 @@ export async function withInstrumentation(
   const bodyCode = (result.body as { code?: string } | null)?.code;
   logger.info({ route: routeName, event, transferId, status: result.status, code: bodyCode, durationMs });
   if (transferId) {
-    recordAuditEvent(transferId, event, { status: String(result.status), code: bodyCode });
+    await recordAuditEvent(transferId, event, { status: String(result.status), code: bodyCode });
   }
   if (result.status >= 400) {
     recordFailure(routeName, bodyCode);
   }
 
-  if (cacheKey) storeIdempotentResponse(cacheKey, result.status, result.body);
+  if (cacheKey) await storeIdempotentResponse(cacheKey, result.status, result.body);
 
   return NextResponse.json(result.body, { status: result.status });
 }
