@@ -25,7 +25,15 @@ export async function GET(req: NextRequest) {
   }
 
   const nonce = Math.random().toString(36).slice(2, 8);
-  const eventId = Sentry.captureMessage(`Ferry Sentry verification (D3) — ${nonce}`, "warning");
+  // Unique fingerprint per call so each verification lands as a *new* Sentry
+  // issue (otherwise Sentry groups them) — needed to exercise the
+  // "a new issue is created" alert rule.
+  let eventId = "";
+  Sentry.withScope((scope) => {
+    scope.setLevel("warning");
+    scope.setFingerprint(["ferry-sentry-verify", nonce]);
+    eventId = Sentry.captureMessage(`Ferry Sentry verification (D3) — ${nonce}`);
+  });
   await Sentry.flush(2000);
 
   return NextResponse.json({ ok: true, dsnConfigured, eventId, nonce });
