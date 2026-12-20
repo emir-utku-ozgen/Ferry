@@ -8,6 +8,7 @@ import QuoteCalculator from "@/components/QuoteCalculator";
 import TransferPanel from "@/components/TransferPanel";
 import StatusTracker, { type FlowError, type KycStatus } from "@/components/StatusTracker";
 import KycModal from "@/components/KycModal";
+import DemoMode from "@/components/DemoMode";
 import { ANCHOR_DOMAIN } from "@/lib/stellar/config";
 import type { FirmQuote } from "@/lib/stellar/client/sep38Client";
 import { fetchCustomerInfo } from "@/lib/stellar/client/sep12Client";
@@ -137,6 +138,8 @@ export default function Home() {
             onQuoteLocked={setLockedQuote}
           />
         </div>
+
+        <DemoMode />
 
         {publicKey && sep10Token && (
           <StatusTracker
