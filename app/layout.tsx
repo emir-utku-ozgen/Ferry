@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Geist_Mono, Inter } from "next/font/google";
 import localFont from "next/font/local";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 // Body copy: Inter — highly legible at small sizes, with tabular figures for amounts.
@@ -62,6 +63,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(0,0,0,0.45))]" />
         </div>
         {children}
+        {/* Vercel Web Analytics — privacy-friendly visitor report (D2/Customer Dev Plan evidence). */}
+        <Analytics />
       </body>
     </html>
   );

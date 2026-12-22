@@ -63,25 +63,25 @@ Ferry is supported by **Stellar Instawards** through the **Stellar Türkiye** Am
 
 **🏦 An independent, open-source TRY anchor**
 
-- [ ] Fork the MIT-licensed TR Mock Anchor and add **EURC** as the on-chain asset and a **EUR/TRY rate from the Reflector oracle**
-- [ ] Add **SEP-31** (info, create transaction, status), **SEP-12 sender/receiver customers** and payout to the receiver's IBAN
-- [ ] Pass SDF's **stellar-anchor-tests** for SEP-1/10/12/31/38
-- [ ] Redeploy it as a **public Testnet instance** and publish the upgraded source
-- [ ] Point Ferry at it and complete **at least 3 end-to-end EUR → TRY transfers**, each verifiable on Stellar Expert
+- [x] Fork the MIT-licensed TR Mock Anchor and add **EURC** as the on-chain asset and a **live EUR/TRY reference rate** (Reflector has no Testnet TRY feed, so the live ECB rate via Frankfurter is used instead — see [`docs/ANCHOR_ARCHITECTURE.md`](docs/ANCHOR_ARCHITECTURE.md))
+- [x] Add **SEP-31** (info, create transaction, status), **SEP-12 sender/receiver customers** and payout to the receiver's IBAN
+- [x] Pass SDF's **stellar-anchor-tests** for SEP-1/10/12/31/38 — 54/60 ([report](docs/evidence/anchor-tests/report.md); 6 deliberately deferred and documented)
+- [x] Redeploy it as a **public Testnet instance** and publish the upgraded source — [`tr-mock-anchor-remittance`](https://github.com/emir-utku-ozgen/tr-mock-anchor-remittance)
+- [x] Point Ferry at it and complete **at least 3 end-to-end EUR → TRY transfers**, each verifiable on Stellar Expert — `TESTNET_HASHES.md` §13.4
 
 Ferry speaks only standard SEPs, so moving to a real licensed TRY anchor later means changing the home domain, not rewriting code.
 
 **💬 Customer feedback**
 
-- [ ] A survey in Turkish, German and English for people sending money from Europe to Turkey, with an optional pilot sign-up
-- [ ] An in-app feedback form shown after a demo transfer
-- [ ] A results report (no personal data) showing which hypotheses held up
+- [x] A survey in Turkish, German and English for people sending money from Europe to Turkey, with an optional pilot sign-up → [**live survey**](https://ferry-kappa-ten.vercel.app/survey) (`?lang=tr|de|en`, `?src=<channel>` to tag the sharing channel)
+- [x] An in-app feedback form shown after a demo transfer → appears once the wallet-free demo settles
+- [x] A results report (no personal data) showing which hypotheses held up → [live charted results](https://ferry-kappa-ten.vercel.app/survey/results) grouped by hypothesis (anonymous aggregate), plus a written report scaffold filled in once responses are in
 
 **🛡️ Pilot readiness & wallet-free demo**
 
-- [ ] Move the audit trail and idempotency keys from memory to **Postgres**
-- [ ] **Sentry** error monitoring, alerts and a health check
-- [ ] A **guided demo mode** that runs the full flow without a wallet, using a demo-only Testnet account on the server that holds no real funds; the real flow stays non-custodial and is signed in the user's own wallet
+- [x] Move the audit trail and idempotency keys from memory to **Postgres** (with an in-memory fallback) — PR #11
+- [x] **Sentry** error monitoring, alerts and a health check — PR #13 (`GET /api/health` now also checks the database)
+- [x] A **guided demo mode** that runs the full flow without a wallet, using a demo-only Testnet account on the server that holds no real funds; the real flow stays non-custodial and is signed in the user's own wallet — PR #14
 - [ ] An end-to-end demo video
 
 **Not in scope yet:** Mainnet or real funds · a signed agreement with a licensed TRY anchor · real KYC or bank rails · Ferry holding custody of funds, keys or KYC data · corridors other than EUR → TRY · native mobile apps · a formal security audit.

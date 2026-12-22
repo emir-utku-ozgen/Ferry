@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import FerryCard from "@/components/ui/FerryCard";
 import SpecularButton from "@/components/ui/SpecularButton";
 import Spinner from "@/components/Spinner";
+import DemoFeedback from "@/components/DemoFeedback";
 
 interface DemoStep {
   step: string;
@@ -141,8 +142,11 @@ export default function DemoMode() {
 
           <p className="text-xs text-zinc-600">
             This was a demo using a server-held Testnet account. The real transfer flow above is non-custodial and
-            signs in your own wallet. {/* A short feedback form will appear here once D2's in-app survey lands. */}
+            signs in your own wallet.
           </p>
+
+          {/* D2 in-app feedback — shown once the demo has settled. */}
+          <DemoFeedback source="demo" />
         </div>
       )}
     </FerryCard>

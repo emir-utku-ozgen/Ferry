@@ -108,13 +108,28 @@ Two separate services, two separate hosts — they have different runtime requir
 3. Deploy. Smoke-test the same way as §2.1 item 5: SEP-10 challenge, then a SEP-38 price request, against the live URL before sharing it.
 4. **Freighter itself needs no config change** — it's a browser extension the visitor already has, pointed at Testnet on their end; Ferry's `WalletConnect.tsx` only checks that Freighter's active network matches `NEXT_PUBLIC_NETWORK_PASSPHRASE` (fixed this session — see `GAP_ANALYSIS.md`'s P1-3).
 
+### 2.3 Month-2 environment variables (Postgres, Sentry, wallet-free demo, survey)
+
+All of these are **optional** and **server-only unless prefixed `NEXT_PUBLIC_`**. Unset, each feature degrades gracefully — an in-memory fallback, or the feature hides itself. `.env.local.example` is the authoritative list; this table is the operational summary.
+
+| Var | Purpose | Unset behaviour |
+|---|---|---|
+| `DATABASE_URL` | Postgres for the durable audit trail, idempotency cache, embedded mock-anchor state store, and the D2 survey/feedback responses (`lib/db/pool.ts`; provider-agnostic — Neon / Supabase / Vercel Postgres; use the provider's **pooled** endpoint on serverless). Schema is auto-created on first query. | Falls back to process-local in-memory stores; `GET /api/health` reports `db:"disabled"`. |
+| `SENTRY_DSN` / `NEXT_PUBLIC_SENTRY_DSN` | Server- and client-side error monitoring (`@sentry/nextjs`, `instrumentation.ts` / `instrumentation-client.ts`). `lib/monitoring.ts` threshold alerts are forwarded to Sentry (`lib/sentry.ts`). | Sentry is DSN-gated and becomes a no-op. |
+| `SENTRY_TRACES_SAMPLE_RATE` / `NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE` | Optional trace sampling, 0.0–1.0. | Defaults to `0.1`. |
+| `DEMO_ACCOUNT_SECRET` | Secret seed of a **demo-only** Testnet account holding a little EURC, which the server signs the wallet-free guided demo with (`lib/demo/runDemoTransfer.ts`, `app/api/demo/transfer`). Never `NEXT_PUBLIC_`; this does not make Ferry custodial — the real flow still signs in the user's own wallet. | `GET /api/demo/transfer` returns `{enabled:false}` and the UI hides the demo panel. |
+| `DEMO_TRANSFER_AMOUNT` | EURC moved per demo run. | Defaults to `0.05`. |
+| `SURVEY_ADMIN_TOKEN` | Sent as the `x-admin-token` request header to `GET /api/survey` / `GET /api/feedback`, it also returns the pilot sign-up emails and free-text comments the public aggregate omits. | Those endpoints only ever return the anonymous aggregate (no personal data). |
+
+**Health check.** `GET /api/health` returns `{ ok, timestamp, alerts, db }` and is the deployment's liveness probe: `db` is `"connected"`, `"unreachable"`, or `"disabled"`; a configured-but-unreachable database (or any route over its failure-rate threshold) flips `ok:false` with HTTP `503`. It has no anchor dependency, so it stays answerable even when every anchor is down.
+
 ## 3. What's true today (facts derivable from the codebase)
 
 - **No custody.** Ferry holds no funds and no private keys (`GAP_ANALYSIS.md` §3; `KEY_MANAGEMENT.md` §1) — there is no "Ferry wallet" to fund, monitor, or protect.
 - **Bounded anchor calls.** Every anchor-facing call is bounded to a 10s timeout (`ANCHOR_TIMEOUT_MS`, `lib/stellar/anchorError.ts`) via `AbortSignal.timeout()` in `lib/stellar/anchorFetch.ts`, and read-only GET calls retry twice with exponential backoff + jitter on connectivity failures only (`anchorFetch()`, same file) — a slow or unreachable anchor produces a typed `504`/`502` response, not a hung request.
 - **Idempotent writes.** State-mutating routes (SEP-24 deposit/withdraw init, SEP-31 create, SEP-12 submit) honor a client-supplied `Idempotency-Key` header via `lib/idempotency.ts` and `lib/apiInstrumentation.ts`'s `withInstrumentation()` wrapper — a retried request with the same key replays the original response instead of resubmitting to the anchor.
 - **Structured logs.** Every instrumented route emits a JSON log line via `lib/logger.ts` (`route`, `event`, `transferId`, `status`, `code`, `durationMs`) to stdout — most hosts (including Vercel) capture stdout as structured logs with no external logging dependency required.
-- **Live audit trail, session-scoped.** `lib/auditTrail.ts` records each transfer's event history in-process, keyed by the SEP-38 quote id, exposed at `GET /api/audit/[transferId]` and rendered live in the UI (`components/StatusTracker.tsx`). This is **not durable** — it's an in-memory `Map` that doesn't survive a restart or scale across instances. See `GAP_ANALYSIS.md` §6 item 7 for the recommended follow-up (a real datastore).
+- **Durable audit trail (Postgres, with in-memory fallback).** `lib/auditTrail.ts` records each transfer's event history keyed by the SEP-38 quote id, exposed at `GET /api/audit/[transferId]` and rendered live in the UI (`components/StatusTracker.tsx`). When `DATABASE_URL` is set it persists to Postgres (`lib/db/pool.ts`, PR #11) so history survives restarts and is shared across instances; with no database configured it falls back to the previous process-local in-memory `Map` (used by local dev and tests). The idempotency cache (`lib/idempotency.ts`) and the embedded mock-anchor state store (`lib/mockAnchor/store.ts`) use the same Postgres-or-memory pattern.
 - **Domain allowlist.** `lib/stellar/anchorAllowlist.ts` rejects any anchor domain not in `ANCHOR_ALLOWLIST` before any outbound request is made — this is Ferry's SSRF/open-relay guard, since every `/api/*` route otherwise accepts a client-supplied `domain`.
 - **Rate limiting, process-local.** `lib/rateLimit.ts` is a fixed-window counter per (route, client IP), held in an in-memory `Map` — bounds per-instance abuse but **does not** share state across a horizontally-scaled deployment.
 

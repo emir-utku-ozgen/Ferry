@@ -71,6 +71,36 @@ CREATE TABLE IF NOT EXISTS mock_anchor_kv (
   PRIMARY KEY (collection, key)
 );
 CREATE INDEX IF NOT EXISTS mock_anchor_kv_expires_idx ON mock_anchor_kv (expires_at);
+
+-- D2 customer-development survey responses. Answers to the H1–H8 hypotheses
+-- and demographics are kept in a JSONB blob keyed by stable option values, so
+-- aggregation never depends on free text. The optional pilot email is the only
+-- personal data; it is stored in its own column, guarded by explicit consent,
+-- and never returned by the public aggregate endpoint.
+CREATE TABLE IF NOT EXISTS survey_responses (
+  id BIGSERIAL PRIMARY KEY,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  lang TEXT NOT NULL,
+  source TEXT,
+  answers JSONB NOT NULL,
+  pilot_email TEXT,
+  consent BOOLEAN NOT NULL DEFAULT false
+);
+CREATE INDEX IF NOT EXISTS survey_responses_created_idx ON survey_responses (created_at);
+
+-- D2 in-app feedback, shown after the wallet-less demo (and reusable after the
+-- real flow). No personal data — just whether the rate/fee and status tracking
+-- were clear, plus one free-text "what would you change?".
+CREATE TABLE IF NOT EXISTS feedback_responses (
+  id BIGSERIAL PRIMARY KEY,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  lang TEXT NOT NULL,
+  source TEXT,
+  understood_rate TEXT,
+  status_clear TEXT,
+  comment TEXT
+);
+CREATE INDEX IF NOT EXISTS feedback_responses_created_idx ON feedback_responses (created_at);
 `;
 
 /**
