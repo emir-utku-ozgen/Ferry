@@ -66,10 +66,10 @@ A condensed roll-up of §1–§3 below into 10 headline items across the three p
 - [ ] On-call rotation, alerting thresholds, and rollback procedure decided and documented (`RUNBOOK.md` §5)
 - [ ] Key-management scope decision recorded explicitly, even if the answer is "not applicable" (`KEY_MANAGEMENT.md` §3)
 
-## 3. Demo (blocked on §1's SEP-31 item until resolved)
+## 3. Demo
 
-- [x] Timed walkthrough script written — `docs/DEMO_SCRIPT.md`, budgeted to <10 minutes per the SOW's own evidence requirement, including a pre-recording checklist so the recording doesn't wait live on a faucet
-- [ ] End-to-end recorded demo showing a transfer reach the status tracker's final "Completed / Delivered" step. **Can now be recorded against Ferry's own mock anchor** — `TESTNET_HASHES.md` §8.4 already reached `completed` once, live, with real hashes — but hasn't been re-recorded since this session's P0-1/P0-3 fixes; §9.6 explains the one open item (a fresh EURC-funded run to also demonstrate the corrected amount-verification path on camera, currently blocked on Testnet EURC acquisition). Recording against `testanchor.stellar.org` specifically still isn't possible (`GAP_ANALYSIS.md` §4).
+- [x] Timed walkthrough script written — `docs/DEMO_SCRIPT.md`, budgeted to <10 minutes per the SOW's own evidence requirement, including a pre-recording checklist so the recording doesn't wait live on a faucet. Part A now covers the D3 wallet-free guided demo specifically (no Freighter, no pre-funded EURC needed).
+- [x] End-to-end recorded demo, reaching settlement — <https://youtu.be/4hvGJAcq3qk> (`TESTNET_HASHES.md` §14). Records the D3 wallet-free guided demo mode settling live against production, with a real, independently-verifiable Stellar transaction (`de9e6b16c84cc82f44cdb36ca7ef5e7039d48227431a00374b463910eb5857fc`) and the D2 in-app feedback form submitted in the same take. This demo settles against Ferry's own embedded anchor by design, so it is **not** blocked by §1's contracted-anchor item — recording the equivalent against a licensed, contracted EUR/TRY anchor specifically still depends on Deliverable 1 (`GAP_ANALYSIS.md` §2), which is out of this demo's scope.
 
 ---
 

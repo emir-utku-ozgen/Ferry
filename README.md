@@ -82,7 +82,7 @@ Ferry speaks only standard SEPs, so moving to a real licensed TRY anchor later m
 - [x] Move the audit trail and idempotency keys from memory to **Postgres** (with an in-memory fallback) — PR #11
 - [x] **Sentry** error monitoring, alerts and a health check — PR #13 (`GET /api/health` now also checks the database)
 - [x] A **guided demo mode** that runs the full flow without a wallet, using a demo-only Testnet account on the server that holds no real funds; the real flow stays non-custodial and is signed in the user's own wallet — PR #14
-- [ ] An end-to-end demo video
+- [x] An end-to-end demo video → [watch on YouTube](https://youtu.be/4hvGJAcq3qk) (wallet-free guided demo, settled `completed` — `TESTNET_HASHES.md` §14)
 
 **Not in scope yet:** Mainnet or real funds · a signed agreement with a licensed TRY anchor · real KYC or bank rails · Ferry holding custody of funds, keys or KYC data · corridors other than EUR → TRY · native mobile apps · a formal security audit.
 

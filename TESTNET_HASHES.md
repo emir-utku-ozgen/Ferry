@@ -481,6 +481,39 @@ concern (see §13.4), not a server one.
 
 ---
 
+## 14. Wallet-free guided demo — recorded end-to-end (2026-12-24)
+
+**What:** the SOW's required recorded demo video, showing the D3 wallet-free
+guided demo mode (`components/DemoMode.tsx`, `app/api/demo/transfer`) run
+against production (`ferry-kappa-ten.vercel.app`) from a clean browser tab,
+with no Freighter and no personal Testnet EURC balance — the demo account
+holds its own EURC server-side.
+
+**Video:** <https://youtu.be/4hvGJAcq3qk> — muted, English on-screen captions,
+~1:37. Script: `docs/DEMO_SCRIPT.md` Part A.
+
+**Settlement shown in the recording**, one click through `discover anchor
+assets → SEP-10 authenticate → SEP-12 KYC → SEP-38 quote → SEP-31 create →
+on-chain EURC payment → settlement`, all green:
+
+- Sent **0.05 EURC → 2.7382898 TRY** (1 EURC = 55.0410000 TRY, live reference rate)
+- Stellar transaction: `de9e6b16c84cc82f44cdb36ca7ef5e7039d48227431a00374b463910eb5857fc`
+- Status: `Successful`, ledger `6418089`, processed `2026-12-24 12:08:24 UTC`
+- Independently verifiable: <https://stellar.expert/explorer/testnet/tx/de9e6b16c84cc82f44cdb36ca7ef5e7039d48227431a00374b463910eb5857fc>
+
+The recording also shows the in-app D2 feedback form (submitted after
+settlement — "Did you understand the rate and fee?" / "Was the status
+tracking clear?", both answered `Yes`) and the resulting "Thanks for the
+feedback" confirmation, closing the loop between D3's demo and D2's in-app
+feedback channel in one continuous take.
+
+This is independent of Deliverable 1's still-open contracted-anchor item
+(`GAP_ANALYSIS.md` §2): the wallet-free demo settles against Ferry's own
+embedded anchor by design (see §12–§13 above), not a licensed EUR/TRY
+counterparty, which is explicitly out of this Instaward's scope.
+
+---
+
 ## Failure scenarios requested but not genuinely reproducible against this anchor
 
 Being direct about this rather than inventing results:
