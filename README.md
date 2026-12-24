@@ -73,9 +73,9 @@ Ferry speaks only standard SEPs, so moving to a real licensed TRY anchor later m
 
 **💬 Customer feedback**
 
-- [x] A survey in Turkish, German and English for people sending money from Europe to Turkey, with an optional pilot sign-up → [**live survey**](https://ferry-kappa-ten.vercel.app/survey) (`?lang=tr|de|en`, `?src=<channel>` to tag the sharing channel)
+- [x] A survey in Turkish, German and English for people sending money from Europe to Turkey, with an optional pilot sign-up → self-hosted at [**/survey**](https://ferry-kappa-ten.vercel.app/survey) (`?lang=tr|de|en`, `?src=<channel>`); distributed to diaspora channels via Google Forms ([TR](https://forms.gle/uJ8NMTXnnksiLcED9) · [DE](https://forms.gle/1XHymnuhWqqjspnA7) · [EN](https://forms.gle/irmf7WNB74tRx83R7)) — **32 responses collected** (TR 12 · DE 9 · EN 11)
 - [x] An in-app feedback form shown after a demo transfer → appears once the wallet-free demo settles
-- [x] A results report (no personal data) showing which hypotheses held up → [live charted results](https://ferry-kappa-ten.vercel.app/survey/results) grouped by hypothesis (anonymous aggregate), plus a written report scaffold filled in once responses are in
+- [x] A results report (no personal data) showing which hypotheses held up → [live charted results](https://ferry-kappa-ten.vercel.app/survey/results) grouped by hypothesis (anonymous aggregate), plus a full written report with real numbers — H2 and H7 strongly supported (97% would switch to a cheaper locked-rate flow; 81% prefer IBAN payout), H5 weaker than assumed (84% open to a wallet if easy), 5 pilot sign-ups ([report PDF](docs/evidence/survey/D2-survey-results-report.pdf))
 
 **🛡️ Pilot readiness & wallet-free demo**
 
